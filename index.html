@@ -1403,7 +1403,11 @@
           <input class="cd-field" id="cd-team-name" maxlength="48" required placeholder="e.g. Lakers U14 Boys">
         </div>
         <div class="cd-setup-card">
-          <h3>02 · Game format</h3>
+          <h3>02 · Game details</h3>
+          <div class="cd-grid-two"><div><label class="cd-field-label" for="cd-opponent">Opponent</label><input class="cd-field" id="cd-opponent" maxlength="48" placeholder="e.g. Mountain Wolves"></div><div><label class="cd-field-label" for="cd-game-date">Game date</label><input class="cd-field" id="cd-game-date" type="date"></div></div>
+          <label class="cd-field-label" for="cd-venue">Venue / court (optional)</label><input class="cd-field" id="cd-venue" maxlength="60" placeholder="e.g. State Basketball Centre">
+        </div>
+        <div class="cd-setup-card"><h3>03 · Game format</h3>
           <label class="cd-field-label" for="cd-game-format">Choose your format</label>
           <select class="cd-field" id="cd-game-format">
             <option value="rep">Rep · 4 quarters × 10 minutes</option>
@@ -1420,7 +1424,7 @@
           </div>
         </div>
         <div class="cd-setup-card">
-          <h3>03 · Player roster</h3>
+          <h3>04 · Player roster</h3>
           <label class="cd-field-label" for="cd-roster">Players</label>
           <p class="cd-roster-help">One player per line: name, jersey number, optional position. Position is completely optional — leave it off if your team does not use fixed positions. Examples:<br>Alex Smith, 12, PG<br>Jordan Lee, 8</p>
           <textarea class="cd-field" id="cd-roster" required></textarea>
@@ -1467,6 +1471,7 @@
       </div>
     </div>
 
+    <div id="cd-game-banner" style="display:none;margin:0 0 16px;padding:12px 16px;border:1px solid rgba(71,117,255,.28);border-radius:14px;background:rgba(18,31,64,.65);color:#cbd5e1;font-size:13px;gap:10px;align-items:center;flex-wrap:wrap"><strong id="cd-banner-team" style="color:#fff"></strong><span id="cd-banner-opponent"></span><span id="cd-banner-date"></span><span id="cd-banner-venue" style="color:#93a4c2"></span><button type="button" id="cd-edit-game" class="btn small" style="margin-left:auto">Edit setup</button></div>
     <div class="mode-toggle page-toggle" id="pageToggle">
       <button class="mode-pill active" data-page="rotation">Rotation</button>
       <button class="mode-pill" data-page="court">Full Court Magnetic Board</button>
@@ -3522,6 +3527,16 @@ if (!loadSavedState()) {
 renderAll();
 
 
+    function renderCoachDeckGameBanner() {
+      const d = JSON.parse(localStorage.getItem('coachdeckGameDetails') || '{}');
+      document.getElementById('cd-banner-team').textContent = TEAM_CONFIGS[state.teamId]?.name || 'Your team';
+      document.getElementById('cd-banner-opponent').textContent = d.opponent ? 'vs ' + d.opponent : 'Game details not set';
+      document.getElementById('cd-banner-date').textContent = d.date ? new Date(d.date + 'T00:00:00').toLocaleDateString() : '';
+      document.getElementById('cd-banner-venue').textContent = d.venue || '';
+      document.getElementById('cd-game-banner').style.display = 'flex';
+    }
+    document.getElementById('cd-edit-game').addEventListener('click', openCoachDeckSetup);
+
     // ---------- COACHDECK TEAM SETUP ----------
     const cdSetup = document.getElementById('coachdeck-setup');
     const cdIntro = document.getElementById('coachdeck-intro');
@@ -3534,6 +3549,10 @@ renderAll();
     function openCoachDeckSetup() {
       const cfg = TEAM_CONFIGS[state.teamId] || TEAM_CONFIGS.rep_u14;
       cdTeamName.value = cfg.name || '';
+      const savedGame = JSON.parse(localStorage.getItem('coachdeckGameDetails') || '{}');
+      document.getElementById('cd-opponent').value = savedGame.opponent || '';
+      document.getElementById('cd-game-date').value = savedGame.date || '';
+      document.getElementById('cd-venue').value = savedGame.venue || '';
       cdRoster.value = cfg.players.map(p => p.name + ', ' + p.number + (p.short && p.short !== 'G' ? ', ' + p.short : '')).join('\n');
       cdFormat.value = state.mode === 'custom' ? 'custom' : (state.mode === 'domestic' ? 'domestic' : 'rep');
       cdCustom.style.display = cdFormat.value === 'custom' ? 'block' : 'none';
@@ -3607,6 +3626,9 @@ renderAll();
       initPlayerStats(); initBenchTimers(); resetFullCourtPositions();
       renderAll(); syncStartButton();
       try { localStorage.setItem('coachdeckSetupMode', mode); } catch(e) {}
+      const gameDetails = { opponent: document.getElementById('cd-opponent').value.trim(), date: document.getElementById('cd-game-date').value, venue: document.getElementById('cd-venue').value.trim() };
+      try { localStorage.setItem('coachdeckGameDetails', JSON.stringify(gameDetails)); } catch(e) {}
+      renderCoachDeckGameBanner();
       cdSetup.style.display = 'none';
       cdApp.style.display = 'block';
       window.scrollTo(0,0);
