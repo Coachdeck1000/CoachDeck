@@ -1353,6 +1353,29 @@
     @media(max-width:520px){#coachdeck-intro{padding:26px 22px}.cd-mark{width:104px;height:104px;margin-bottom:48px}.cd-eyebrow{font-size:11px;letter-spacing:.3em}.cd-court{height:145px;margin:50px auto 42px}.cd-foot{font-size:10px;letter-spacing:.2em}}
     @media(prefers-reduced-motion:reduce){#coachdeck-intro:before,#coachdeck-intro:after,.cd-intro-inner,.cd-mark,.cd-mark:after,.cd-eyebrow,.cd-wordmark,.cd-tagline,.cd-court,.cd-court:before,.cd-court-glow,.cd-enter,.cd-foot{animation:none!important;transition:none!important}}
 
+
+    /* Team setup experience */
+    #coachdeck-setup{display:none;min-height:100svh;position:relative;z-index:2;padding:34px 18px 60px;background:radial-gradient(ellipse at 50% 0%,rgba(37,86,232,.18),transparent 48%),#070c1c;color:#f8fafc}
+    .cd-setup-wrap{width:min(100%,680px);margin:0 auto;animation:cdArrive .55s both}
+    .cd-setup-top{display:flex;align-items:center;gap:13px;margin-bottom:28px}
+    .cd-setup-icon{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#ff8a26,#e85b0b);display:grid;place-items:center;font-size:25px;box-shadow:0 8px 24px rgba(249,115,22,.2)}
+    .cd-setup-kicker{font-size:10px;letter-spacing:.24em;color:#91a8ff;font-weight:850;text-transform:uppercase}
+    .cd-setup-title{font-size:clamp(27px,6vw,38px);font-weight:900;margin:4px 0 0}
+    .cd-setup-sub{color:#9eabc1;margin:0 0 25px;line-height:1.55}
+    .cd-setup-card{padding:22px;margin:0 0 16px;border:1px solid rgba(148,163,184,.22);border-radius:22px;background:rgba(12,19,39,.88);box-shadow:0 12px 35px rgba(0,0,0,.14)}
+    .cd-setup-card h3{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#aab8d2;margin:0 0 17px}
+    .cd-field-label{display:block;color:#aebbd0;font-size:11px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;margin:15px 0 8px}
+    .cd-field{width:100%;border:1px solid rgba(148,163,184,.3);border-radius:12px;padding:14px 15px;background:#070e20;color:#f8fafc;font:inherit;outline:none}
+    .cd-field:focus{border-color:#4775ff;box-shadow:0 0 0 3px rgba(71,117,255,.14)}
+    .cd-grid-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .cd-roster-help{font-size:12px;color:#8794ab;line-height:1.5;margin:-7px 0 12px}
+    #cd-roster{min-height:210px;resize:vertical;line-height:1.65;font-size:14px}
+    .cd-setup-actions{display:flex;gap:12px;margin-top:20px}
+    .cd-setup-btn{border:1px solid rgba(148,163,184,.3);border-radius:30px;padding:16px 20px;background:transparent;color:#f8fafc;font:inherit;font-weight:800;cursor:pointer;flex:1}
+    .cd-setup-btn.primary{border:0;background:linear-gradient(105deg,#3268ff,#194bdc);box-shadow:0 10px 28px rgba(37,86,232,.28)}
+    .cd-setup-note{font-size:11px;color:#75829b;text-align:center;margin-top:15px}
+    #cd-custom-fields{display:none;margin-top:8px;padding-top:12px;border-top:1px solid rgba(148,163,184,.15)}
+    @media(max-width:480px){.cd-setup-card{padding:18px}.cd-grid-two{grid-template-columns:1fr 1fr}.cd-setup-actions{flex-direction:column}}
   </style>
 </head>
 
@@ -1367,6 +1390,44 @@
       <div class="cd-court" aria-hidden="true"><div class="cd-court-glow"></div></div>
       <button class="cd-enter" id="enterCoachDeck">ENTER COACHDECK <span class="cd-arrow">→</span></button>
       <div class="cd-foot">Built for the moments that make the difference</div>
+    </div>
+  </section>
+  <section id="coachdeck-setup">
+    <div class="cd-setup-wrap">
+      <div class="cd-setup-top"><div class="cd-setup-icon">🏀</div><div><div class="cd-setup-kicker">COACHDECK · GAME DAY</div><h2 class="cd-setup-title">Set up your team</h2></div></div>
+      <p class="cd-setup-sub">A few details before tip-off. Add your squad and choose the game format — you can update these details whenever you need.</p>
+      <form id="cd-setup-form">
+        <div class="cd-setup-card">
+          <h3>01 · Your team</h3>
+          <label class="cd-field-label" for="cd-team-name">Team name</label>
+          <input class="cd-field" id="cd-team-name" maxlength="48" required placeholder="e.g. Lakers U14 Boys">
+        </div>
+        <div class="cd-setup-card">
+          <h3>02 · Game format</h3>
+          <label class="cd-field-label" for="cd-game-format">Choose your format</label>
+          <select class="cd-field" id="cd-game-format">
+            <option value="rep">Rep · 4 quarters × 10 minutes</option>
+            <option value="domestic">Domestic · 2 halves × 18 minutes</option>
+            <option value="custom">Custom game format</option>
+          </select>
+          <div id="cd-custom-fields">
+            <div class="cd-grid-two">
+              <div><label class="cd-field-label" for="cd-segment-type">Period type</label><select class="cd-field" id="cd-segment-type"><option value="quarter">Quarters</option><option value="half">Halves</option></select></div>
+              <div><label class="cd-field-label" for="cd-segment-count">Number</label><select class="cd-field" id="cd-segment-count"><option>2</option><option selected>4</option><option>6</option></select></div>
+            </div>
+            <label class="cd-field-label" for="cd-segment-minutes">Minutes per period</label>
+            <select class="cd-field" id="cd-segment-minutes"><option>6</option><option>8</option><option selected>10</option><option>12</option><option>15</option><option>18</option><option>20</option></select>
+          </div>
+        </div>
+        <div class="cd-setup-card">
+          <h3>03 · Player roster</h3>
+          <label class="cd-field-label" for="cd-roster">Players</label>
+          <p class="cd-roster-help">One player per line. Enter name, then jersey number separated by a comma. Example: Alex Smith, 12</p>
+          <textarea class="cd-field" id="cd-roster" required></textarea>
+        </div>
+        <div class="cd-setup-actions"><button type="button" class="cd-setup-btn" id="cd-setup-back">← Back</button><button type="submit" class="cd-setup-btn primary">CREATE GAME SETUP&nbsp; →</button></div>
+        <p class="cd-setup-note">You need at least five players to start a game. Your team setup is saved on this device.</p>
+      </form>
     </div>
   </section>
   <div id="coachdeck-app" style="display:none">
@@ -3447,11 +3508,81 @@ if (!loadSavedState()) {
 
 renderAll();
 
-    document.getElementById('enterCoachDeck').addEventListener('click', () => {
-      document.getElementById('coachdeck-intro').style.display = 'none';
-      document.getElementById('coachdeck-app').style.display = 'block';
-      window.scrollTo(0, 0);
+
+    // ---------- COACHDECK TEAM SETUP ----------
+    const cdSetup = document.getElementById('coachdeck-setup');
+    const cdIntro = document.getElementById('coachdeck-intro');
+    const cdApp = document.getElementById('coachdeck-app');
+    const cdTeamName = document.getElementById('cd-team-name');
+    const cdRoster = document.getElementById('cd-roster');
+    const cdFormat = document.getElementById('cd-game-format');
+    const cdCustom = document.getElementById('cd-custom-fields');
+
+    function openCoachDeckSetup() {
+      const cfg = TEAM_CONFIGS[state.teamId] || TEAM_CONFIGS.rep_u14;
+      cdTeamName.value = cfg.name || '';
+      cdRoster.value = cfg.players.map(p => p.name + ', ' + p.number).join('\n');
+      cdFormat.value = state.mode === 'domestic' ? 'domestic' : 'rep';
+      cdCustom.style.display = cdFormat.value === 'custom' ? 'block' : 'none';
+      cdIntro.style.display = 'none';
+      cdSetup.style.display = 'block';
+      cdApp.style.display = 'none';
+      window.scrollTo(0,0);
+    }
+    document.getElementById('enterCoachDeck').addEventListener('click', openCoachDeckSetup);
+    document.getElementById('cd-setup-back').addEventListener('click', () => {
+      cdSetup.style.display = 'none'; cdIntro.style.display = 'flex'; window.scrollTo(0,0);
     });
+    cdFormat.addEventListener('change', () => {
+      cdCustom.style.display = cdFormat.value === 'custom' ? 'block' : 'none';
+    });
+
+    function createCoachDeckTeam(event) {
+      event.preventDefault();
+      const teamName = cdTeamName.value.trim();
+      const players = cdRoster.value.split(/\n/).map(line => line.trim()).filter(Boolean).map((line,index) => {
+        const parts = line.split(',');
+        const name = parts[0].trim();
+        const jersey = Number((parts[1] || (index + 1)).trim());
+        return { id: 1000 + index, number: Number.isFinite(jersey) && jersey >= 0 ? jersey : index + 1, name, short: 'G', long: 'Player' };
+      }).filter(p => p.name);
+      if (players.length < 5) { alert('Please add at least five players to your roster.'); return; }
+      if (players.length > 20) { alert('Please keep the roster to 20 players or fewer.'); return; }
+
+      const teamId = 'coachdeck_custom';
+      TEAM_CONFIGS[teamId] = { name: teamName, players, initialOn: players.slice(0,5).map(p => p.id), initialBench: players.slice(5).map(p => p.id) };
+      try { localStorage.setItem('coachdeckCustomTeam', JSON.stringify(TEAM_CONFIGS[teamId])); } catch(e) {}
+
+      const format = cdFormat.value;
+      let mode = format;
+      if (format === 'custom') {
+        const type = document.getElementById('cd-segment-type').value;
+        const count = Number(document.getElementById('cd-segment-count').value);
+        const minutes = Number(document.getElementById('cd-segment-minutes').value);
+        mode = 'custom';
+        const prefix = type === 'half' ? 'H' : 'Q';
+        MODES.custom = { label: 'Custom', segmentLabels: Array.from({length:count},(_,i)=>prefix+(i+1)), segmentLength: minutes*60 };
+        TOTAL_GAME_SECONDS.custom = minutes*60*count;
+      }
+      state.teamId = teamId;
+      state.mode = mode;
+      state.currentSegment = MODES[mode].segmentLabels[0];
+      state.clockSeconds = MODES[mode].segmentLength;
+      state.running = false;
+      state.onCourt = [...TEAM_CONFIGS[teamId].initialOn];
+      state.bench = [...TEAM_CONFIGS[teamId].initialBench];
+      state.minutes = {}; state.fouls = {}; state.segments = []; state.lastWentBenchAt = {};
+      state.subMode = false; state.selectedOn = []; state.selectedBench = [];
+      state.fullCourtPositions = {};
+      initPlayerStats(); initBenchTimers(); resetFullCourtPositions();
+      renderAll(); syncStartButton();
+      try { localStorage.setItem('coachdeckSetupMode', mode); } catch(e) {}
+      cdSetup.style.display = 'none';
+      cdApp.style.display = 'block';
+      window.scrollTo(0,0);
+    }
+    document.getElementById('cd-setup-form').addEventListener('submit', createCoachDeckTeam);
+
   </script>
   </div>
 </body>
