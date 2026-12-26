@@ -1477,7 +1477,7 @@
       <button class="mode-pill" data-page="court">Full Court Magnetic Board</button>
       <button class="mode-pill" data-page="opposition">Opposition Defence</button>
       <button class="mode-pill" data-page="offence">Offensive Playbook</button>
-      <a class="mode-pill" href="game-focus.html" style="text-decoration:none;display:inline-flex;align-items:center">Game Focus · Live</a>
+      <button class="mode-pill" data-page="focus" type="button">Game Focus</button>
     </div>
 
     <div id="rotationPage">
@@ -1640,6 +1640,20 @@
 </div></div>
 
   </div>
+
+    <section id="focusPage" class="hidden">
+      <div class="panel" style="padding:18px">
+        <div class="panel-header"><div><div class="panel-title">GAME FOCUS</div><div class="panel-sub">Keep the team connected to the priorities that matter today.</div></div><span class="badge">COACH VIEW</span></div>
+        <div class="cd-grid-two" style="margin-top:14px">
+          <div><label class="cd-field-label" for="focus-offence">Offensive priority</label><textarea id="focus-offence" class="cd-field" rows="3" placeholder="e.g. Sprint wide, create spacing, move the ball..."></textarea></div>
+          <div><label class="cd-field-label" for="focus-defence">Defensive priority</label><textarea id="focus-defence" class="cd-field" rows="3" placeholder="e.g. Stop the ball, help early, finish with a rebound..."></textarea></div>
+          <div><label class="cd-field-label" for="focus-team">Team focus / effort standard</label><textarea id="focus-team" class="cd-field" rows="3" placeholder="e.g. Talk early, next-play response, sprint back..."></textarea></div>
+          <div><label class="cd-field-label" for="focus-matchups">Match-ups / players to watch</label><textarea id="focus-matchups" class="cd-field" rows="3" placeholder="Key opposition players, match-up notes..."></textarea></div>
+        </div>
+        <div style="margin-top:14px"><label class="cd-field-label" for="focus-live-notes">Live game notes</label><textarea id="focus-live-notes" class="cd-field" rows="5" placeholder="Record timeouts, adjustments, what is working and what needs to change..."></textarea></div>
+        <div class="footnote" id="focus-save-status" role="status" aria-live="polite">Saved automatically on this device.</div>
+      </div>
+    </section>
 
   <script>
     // ---------- CONFIG ----------
@@ -2344,6 +2358,7 @@ function renderOffensivePlay(){
       document.getElementById('courtPage').classList.toggle('hidden', state.currentPage !== 'court');
       document.getElementById('oppositionPage').classList.toggle('hidden', state.currentPage !== 'opposition');
       document.getElementById('offencePage').classList.toggle('hidden', state.currentPage !== 'offence');
+      document.getElementById('focusPage').classList.toggle('hidden', state.currentPage !== 'focus');
     }
 
     function renderSubMode() {
@@ -3289,6 +3304,7 @@ function renderOffensivePlay(){
       if (state.currentPage === 'court') renderFullCourt();
       if (state.currentPage === 'opposition') renderOppositionScout();
       if (state.currentPage === 'offence') renderOffensivePlay();
+      if (state.currentPage === 'focus') loadGameFocus();
       saveState();
     });
 
@@ -3527,6 +3543,26 @@ if (!loadSavedState()) {
 renderAll();
 
 
+    function loadGameFocus() {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem('coachdeckGameFocus') || '{}'); } catch (e) {}
+      ['offence','defence','team','matchups','live-notes'].forEach(key => {
+        const el = document.getElementById('focus-' + key);
+        if (el && el.value !== (saved[key] || '')) el.value = saved[key] || '';
+      });
+    }
+    ['offence','defence','team','matchups','live-notes'].forEach(key => {
+      const el = document.getElementById('focus-' + key);
+      el.addEventListener('input', () => {
+        let saved = {};
+        try { saved = JSON.parse(localStorage.getItem('coachdeckGameFocus') || '{}'); } catch (e) {}
+        saved[key] = el.value;
+        try { localStorage.setItem('coachdeckGameFocus', JSON.stringify(saved)); } catch (e) {}
+        const status = document.getElementById('focus-save-status');
+        if (status) status.textContent = 'Saved just now · stored on this device';
+      });
+    });
+
     function renderCoachDeckGameBanner() {
       const d = JSON.parse(localStorage.getItem('coachdeckGameDetails') || '{}');
       document.getElementById('cd-banner-team').textContent = TEAM_CONFIGS[state.teamId]?.name || 'Your team';
@@ -3535,6 +3571,7 @@ renderAll();
       document.getElementById('cd-banner-venue').textContent = d.venue || '';
       document.getElementById('cd-game-banner').style.display = 'flex';
     }
+    if (localStorage.getItem('coachdeckGameDetails')) renderCoachDeckGameBanner();
     document.getElementById('cd-edit-game').addEventListener('click', openCoachDeckSetup);
 
     // ---------- COACHDECK TEAM SETUP ----------
