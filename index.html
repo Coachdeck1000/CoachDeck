@@ -1422,7 +1422,7 @@
         <div class="cd-setup-card">
           <h3>03 · Player roster</h3>
           <label class="cd-field-label" for="cd-roster">Players</label>
-          <p class="cd-roster-help">One player per line. Enter name, then jersey number separated by a comma. Example: Alex Smith, 12</p>
+          <p class="cd-roster-help">One player per line: name, jersey number, optional position. Position is completely optional — leave it off if your team does not use fixed positions. Examples:<br>Alex Smith, 12, PG<br>Jordan Lee, 8</p>
           <textarea class="cd-field" id="cd-roster" required></textarea>
         </div>
         <div class="cd-setup-actions"><button type="button" class="cd-setup-btn" id="cd-setup-back">← Back</button><button type="submit" class="cd-setup-btn primary">CREATE GAME SETUP&nbsp; →</button></div>
@@ -2533,7 +2533,7 @@ function renderOffensivePlay(){
             <div style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.name}</div>
             ${(!state.onCourt.includes(id) && nextUpId != null && id === nextUpId) ? `<div class="minutes-nextup">NEXT UP</div>` : ``}
           </div>
-          <div class="minutes-role">${p.long}</div>
+          <div class="minutes-role">${p.long || "Position not set"}</div>
           <div class="minutes-status ${state.onCourt.includes(id) ? '' : 'bench'}">
             ${state.onCourt.includes(id) ? 'On Court' : 'Bench'}
           </div>
@@ -2676,7 +2676,7 @@ function renderOffensivePlay(){
         card.className = 'legend-card';
         card.innerHTML = `
           <strong>#${p.number} ${p.name}</strong>
-          <span>${p.long} · ${formatTime(state.minutes[id])} played</span>
+          <span>${p.long || "Position not set"} · ${formatTime(state.minutes[id])} played</span>
         `;
         legend.appendChild(card);
       });
@@ -3534,7 +3534,7 @@ renderAll();
     function openCoachDeckSetup() {
       const cfg = TEAM_CONFIGS[state.teamId] || TEAM_CONFIGS.rep_u14;
       cdTeamName.value = cfg.name || '';
-      cdRoster.value = cfg.players.map(p => p.name + ', ' + p.number).join('\n');
+      cdRoster.value = cfg.players.map(p => p.name + ', ' + p.number + (p.short && p.short !== 'G' ? ', ' + p.short : '')).join('\n');
       cdFormat.value = state.mode === 'custom' ? 'custom' : (state.mode === 'domestic' ? 'domestic' : 'rep');
       cdCustom.style.display = cdFormat.value === 'custom' ? 'block' : 'none';
       if (cdFormat.value === 'custom' && MODES.custom) {
@@ -3559,11 +3559,21 @@ renderAll();
     function createCoachDeckTeam(event) {
       event.preventDefault();
       const teamName = cdTeamName.value.trim();
+      const positionNames = { PG: 'Point Guard', SG: 'Shooting Guard', SF: 'Small Forward', PF: 'Power Forward', C: 'Centre', G: 'Guard', F: 'Forward' };
       const players = cdRoster.value.split(/\n/).map(line => line.trim()).filter(Boolean).map((line,index) => {
         const parts = line.split(',');
-        const name = parts[0].trim();
-        const jersey = Number((parts[1] || (index + 1)).trim());
-        return { id: 1000 + index, number: Number.isFinite(jersey) && jersey >= 0 ? jersey : index + 1, name, short: 'G', long: 'Player' };
+        const name = (parts[0] || '').trim();
+        const jerseyText = (parts[1] || '').trim();
+        const jersey = jerseyText ? Number(jerseyText.replace(/^#/, '')) : index + 1;
+        const position = (parts[2] || '').trim().toUpperCase();
+        const validPosition = Object.prototype.hasOwnProperty.call(positionNames, position) ? position : '';
+        return {
+          id: 1000 + index,
+          number: Number.isFinite(jersey) && jersey >= 0 && jerseyText ? jersey : index + 1,
+          name,
+          short: validPosition,
+          long: validPosition ? positionNames[validPosition] : ''
+        };
       }).filter(p => p.name);
       if (players.length < 5) { alert('Please add at least five players to your roster.'); return; }
       if (players.length > 20) { alert('Please keep the roster to 20 players or fewer.'); return; }
