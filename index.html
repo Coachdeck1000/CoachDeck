@@ -3535,8 +3535,14 @@ renderAll();
       const cfg = TEAM_CONFIGS[state.teamId] || TEAM_CONFIGS.rep_u14;
       cdTeamName.value = cfg.name || '';
       cdRoster.value = cfg.players.map(p => p.name + ', ' + p.number).join('\n');
-      cdFormat.value = state.mode === 'domestic' ? 'domestic' : 'rep';
+      cdFormat.value = state.mode === 'custom' ? 'custom' : (state.mode === 'domestic' ? 'domestic' : 'rep');
       cdCustom.style.display = cdFormat.value === 'custom' ? 'block' : 'none';
+      if (cdFormat.value === 'custom' && MODES.custom) {
+        const firstLabel = MODES.custom.segmentLabels[0] || 'Q1';
+        document.getElementById('cd-segment-type').value = firstLabel.startsWith('H') ? 'half' : 'quarter';
+        document.getElementById('cd-segment-count').value = String(MODES.custom.segmentLabels.length);
+        document.getElementById('cd-segment-minutes').value = String(Math.round(MODES.custom.segmentLength / 60));
+      }
       cdIntro.style.display = 'none';
       cdSetup.style.display = 'block';
       cdApp.style.display = 'none';
