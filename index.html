@@ -1478,6 +1478,7 @@
       <button class="mode-pill" data-page="opposition">Opposition Defence</button>
       <button class="mode-pill" data-page="offence">Offensive Playbook</button>
       <button class="mode-pill" data-page="focus" type="button">Game Focus</button>
+      <button class="mode-pill" data-page="review" type="button">Game Review</button>
     </div>
 
     <div id="rotationPage">
@@ -1640,6 +1641,25 @@
 </div></div>
 
   </div>
+
+    <section id="reviewPage" class="hidden">
+      <div class="panel" style="padding:18px">
+        <div class="panel-header"><div><div class="panel-title">GAME REVIEW</div><div class="panel-sub">Capture the result and turn the game into useful learning for the next session.</div></div></div>
+        <div class="cd-grid-two" style="margin-top:14px">
+          <div><label class="cd-field-label" for="review-our-score">Our score</label><input id="review-our-score" class="cd-field" type="number" min="0" max="300" inputmode="numeric" placeholder="0"></div>
+          <div><label class="cd-field-label" for="review-opponent-score">Opponent score</label><input id="review-opponent-score" class="cd-field" type="number" min="0" max="300" inputmode="numeric" placeholder="0"></div>
+          <div><label class="cd-field-label" for="review-wins">What went well?</label><textarea id="review-wins" class="cd-field" rows="4" placeholder="Team strengths, effort, execution, standout moments..."></textarea></div>
+          <div><label class="cd-field-label" for="review-improve">What should we improve?</label><textarea id="review-improve" class="cd-field" rows="4" placeholder="Areas to work on, missed opportunities, adjustments..."></textarea></div>
+        </div>
+        <div style="margin-top:14px"><label class="cd-field-label" for="review-next">Priority for the next training session</label><textarea id="review-next" class="cd-field" rows="3" placeholder="Turn one or two key lessons into the next practice plan..."></textarea></div>
+        <div id="review-result" class="footnote" role="status" aria-live="polite" style="margin-top:12px">Enter the scores to record the result. Review notes save automatically on this device.</div>
+      </div>
+      <div class="panel" style="padding:18px;margin-top:12px">
+        <div class="panel-title">ROTATION SNAPSHOTS</div>
+        <div class="panel-sub">Use the saved quarter / half snapshots in the rotation tracker to review player minutes and substitutions.</div>
+        <div id="review-segment-list" style="margin-top:12px"></div>
+      </div>
+    </section>
 
     <section id="focusPage" class="hidden">
       <div class="panel" style="padding:18px">
@@ -2359,6 +2379,7 @@ function renderOffensivePlay(){
       document.getElementById('oppositionPage').classList.toggle('hidden', state.currentPage !== 'opposition');
       document.getElementById('offencePage').classList.toggle('hidden', state.currentPage !== 'offence');
       document.getElementById('focusPage').classList.toggle('hidden', state.currentPage !== 'focus');
+      document.getElementById('reviewPage').classList.toggle('hidden', state.currentPage !== 'review');
     }
 
     function renderSubMode() {
@@ -3305,6 +3326,7 @@ function renderOffensivePlay(){
       if (state.currentPage === 'opposition') renderOppositionScout();
       if (state.currentPage === 'offence') renderOffensivePlay();
       if (state.currentPage === 'focus') loadGameFocus();
+      if (state.currentPage === 'review') loadGameReview();
       saveState();
     });
 
@@ -3542,6 +3564,46 @@ if (!loadSavedState()) {
 
 renderAll();
 
+
+    function loadGameReview() {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem('coachdeckGameReview') || '{}'); } catch (e) {}
+      ['our-score','opponent-score','wins','improve','next'].forEach(key => {
+        const el = document.getElementById('review-' + key);
+        if (el && el.value !== (saved[key] ?? '')) el.value = saved[key] ?? '';
+      });
+      updateGameReviewResult();
+      const list = document.getElementById('review-segment-list');
+      if (list) {
+        const snapshots = Array.isArray(state.segments) ? state.segments : [];
+        list.innerHTML = snapshots.length ? snapshots.map(s => {
+          const label = String(s.label || s.segment || 'Period');
+          const details = s.players && Array.isArray(s.players) ? s.players.map(p => (p.name || 'Player') + ': ' + (p.minutes || 0) + ' min').join(' · ') : 'Snapshot saved';
+          return '<div class="footnote" style="padding:9px 0;border-bottom:1px solid rgba(148,163,184,.15)"><strong>' + escapeHtml(label) + '</strong><br>' + escapeHtml(details) + '</div>';
+        }).join('') : '<div class="footnote">No period snapshots saved yet. Save a segment from the Rotation page during the game.</div>';
+      }
+    }
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
+    function updateGameReviewResult() {
+      const a = document.getElementById('review-our-score').value;
+      const b = document.getElementById('review-opponent-score').value;
+      const out = document.getElementById('review-result');
+      if (!a || !b) { out.textContent = 'Enter both scores to record the result. Review notes save automatically on this device.'; return; }
+      const ours = Number(a), theirs = Number(b);
+      out.textContent = ours > theirs ? 'Result: WIN · ' + ours + '–' + theirs : ours < theirs ? 'Result: LOSS · ' + ours + '–' + theirs : 'Result: DRAW · ' + ours + '–' + theirs;
+    }
+    ['our-score','opponent-score','wins','improve','next'].forEach(key => {
+      const el = document.getElementById('review-' + key);
+      el.addEventListener('input', () => {
+        let saved = {};
+        try { saved = JSON.parse(localStorage.getItem('coachdeckGameReview') || '{}'); } catch (e) {}
+        saved[key] = el.value;
+        try { localStorage.setItem('coachdeckGameReview', JSON.stringify(saved)); } catch (e) {}
+        updateGameReviewResult();
+      });
+    });
 
     function loadGameFocus() {
       let saved = {};
