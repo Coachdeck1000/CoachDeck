@@ -3499,7 +3499,20 @@ function renderOffensivePlay(){
       flashElement(document.getElementById('resetBallBtn'), 'btn-haptic', 150);
     });
 
-    // ---------- INIT ----------
+    // Restore user-created team and custom period settings before loading game state.
+try {
+  const savedCustomTeam = JSON.parse(localStorage.getItem('coachdeckCustomTeam') || 'null');
+  if (savedCustomTeam && Array.isArray(savedCustomTeam.players) && savedCustomTeam.players.length >= 5) {
+    TEAM_CONFIGS.coachdeck_custom = savedCustomTeam;
+  }
+  const savedCustomMode = JSON.parse(localStorage.getItem('coachdeckCustomMode') || 'null');
+  if (savedCustomMode && Array.isArray(savedCustomMode.segmentLabels) && savedCustomMode.segmentLabels.length && Number(savedCustomMode.segmentLength) > 0) {
+    MODES.custom = savedCustomMode;
+    TOTAL_GAME_SECONDS.custom = savedCustomMode.segmentLabels.length * savedCustomMode.segmentLength;
+  }
+} catch (e) { console.warn('Could not restore saved CoachDeck setup', e); }
+
+// ---------- INIT ----------
 if (!loadSavedState()) {
   initPlayerStats();
   initBenchTimers();
@@ -3563,6 +3576,7 @@ renderAll();
         const prefix = type === 'half' ? 'H' : 'Q';
         MODES.custom = { label: 'Custom', segmentLabels: Array.from({length:count},(_,i)=>prefix+(i+1)), segmentLength: minutes*60 };
         TOTAL_GAME_SECONDS.custom = minutes*60*count;
+        try { localStorage.setItem('coachdeckCustomMode', JSON.stringify(MODES.custom)); } catch(e) {}
       }
       state.teamId = teamId;
       state.mode = mode;
