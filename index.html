@@ -1320,38 +1320,35 @@
       color: #422006;
     }
 
-    /* CoachDeck animated opening experience */
-    #coachdeck-intro{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:28px 22px;background:radial-gradient(ellipse at 50% 78%,rgba(37,86,232,.25),transparent 42%),radial-gradient(circle at 50% -10%,#1b2941 0,#080d20 53%,#030611 100%);color:#f9fafb;isolation:isolate}
-    #coachdeck-intro:before{content:"";position:absolute;inset:-20%;z-index:-1;background:radial-gradient(ellipse at 50% 50%,rgba(45,91,255,.17),transparent 48%);animation:cdAmbient 9s ease-in-out infinite alternate}
-    #coachdeck-intro:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 25%,rgba(85,124,255,.07) 50%,transparent 72%);transform:translateX(-100%);animation:cdSweep 8s ease-in-out infinite}
-    .cd-intro-inner{position:relative;z-index:1;width:min(100%,620px);text-align:center;display:flex;flex-direction:column;align-items:center;animation:cdArrive 1s cubic-bezier(.2,.8,.2,1) both}
-    .cd-mark{width:104px;height:104px;margin:0 auto 48px;border-radius:30px;display:grid;place-items:center;background:linear-gradient(145deg,#ff8a26,#f47716 60%,#e85b0b);box-shadow:0 16px 48px rgba(249,115,22,.28),inset 0 1px rgba(255,255,255,.25);font-size:54px;position:relative;animation:cdFloat 4s ease-in-out infinite}
-    .cd-mark:after{content:"";position:absolute;inset:-9px;border:1px solid rgba(244,119,22,.28);border-radius:37px;animation:cdRing 3s ease-out infinite}
-    .cd-eyebrow{font-size:12px;font-weight:850;letter-spacing:.36em;color:#9eafff;text-transform:uppercase;margin-bottom:26px;animation:cdRise .8s .15s both}
-    .cd-wordmark{font-size:clamp(43px,10vw,72px);line-height:1;font-weight:950;letter-spacing:.055em;margin:0;text-shadow:0 8px 35px rgba(0,0,0,.35);animation:cdRise .8s .25s both}
-    .cd-wordmark span{color:#4c79ff;text-shadow:0 0 34px rgba(76,121,255,.2)}
-    .cd-tagline{font-size:clamp(16px,3vw,21px);color:#aab4c8;line-height:1.6;margin:30px auto 0;max-width:440px;animation:cdRise .8s .35s both}
-    .cd-court{height:164px;width:min(100%,620px);margin:58px auto 48px;border:1px solid rgba(148,163,184,.25);border-radius:38px;position:relative;overflow:hidden;background:linear-gradient(105deg,rgba(12,22,49,.48),rgba(37,86,232,.13),rgba(12,22,49,.48));box-shadow:inset 0 0 36px rgba(37,86,232,.08),0 0 50px rgba(37,86,232,.07);animation:cdRise .8s .45s both}
-    .cd-court:before{content:"";position:absolute;width:182px;height:182px;border:1.5px solid rgba(117,148,255,.56);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);animation:cdCourtPulse 5s ease-in-out infinite}
-    .cd-court:after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid rgba(117,148,255,.4);box-shadow:0 0 16px rgba(71,117,255,.18)}
-    .cd-court-glow{position:absolute;inset:0;background:linear-gradient(105deg,transparent 18%,rgba(76,121,255,.2) 50%,transparent 82%);transform:translateX(-100%);animation:cdCourtSweep 6s ease-in-out infinite}
-    .cd-enter{border:0;border-radius:999px;padding:21px 42px;min-width:min(100%,340px);background:linear-gradient(105deg,#3268ff,#194bdc);color:white;font-weight:850;font-size:15px;letter-spacing:.15em;box-shadow:0 12px 34px rgba(37,86,232,.4),inset 0 1px rgba(255,255,255,.25);cursor:pointer;transition:transform .2s,filter .2s,box-shadow .2s;animation:cdRise .8s .6s both}
-    .cd-enter:hover{transform:translateY(-3px);filter:brightness(1.12);box-shadow:0 17px 42px rgba(37,86,232,.5)}
+    /* CoachDeck signature arena welcome screen */
+    #coachdeck-intro{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:24px;background:#020912;color:#f8fafc;isolation:isolate}
+    #coachdeck-intro:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 0%,rgba(83,143,177,.32),transparent 38%),linear-gradient(180deg,#061522 0%,#03101b 54%,#020711 100%)}
+    #coachdeck-intro:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(93,164,255,.08) 50%,transparent 70%);transform:translateX(-100%);animation:cdSweep 9s ease-in-out infinite}
+    .cd-intro-inner{position:relative;z-index:1;width:min(100%,1120px);min-height:min(760px,calc(100vh - 48px));display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:clamp(18px,4vh,42px) 12px 18px;animation:cdArrive 1s cubic-bezier(.2,.8,.2,1) both}
+    .cd-brand{position:relative;z-index:3}
+    .cd-eyebrow{font-size:clamp(9px,1.2vw,12px);font-weight:850;letter-spacing:.38em;color:#a9c4df;text-transform:uppercase;margin-bottom:12px}
+    .cd-wordmark{font-size:clamp(40px,7vw,68px);line-height:1;font-weight:950;letter-spacing:.055em;margin:0;text-shadow:0 8px 35px rgba(0,0,0,.5)}
+    .cd-wordmark span{color:#4c83ff;text-shadow:0 0 34px rgba(76,131,255,.36)}
+    .cd-tagline{font-size:clamp(13px,2vw,18px);color:#c0ccda;letter-spacing:.12em;margin:14px auto 0}
+    .cd-arena{position:absolute;z-index:0;left:50%;top:48%;transform:translate(-50%,-50%);width:min(1120px,112vw);height:min(590px,76vh);pointer-events:none;filter:drop-shadow(0 28px 42px rgba(0,0,0,.45))}
+    .cd-arena svg{width:100%;height:100%;display:block;overflow:visible}
+    .cd-arena .light-bar{filter:drop-shadow(0 0 8px #ff741b) drop-shadow(0 0 25px rgba(255,103,22,.9))}
+    .cd-arena .court-lines{filter:drop-shadow(0 0 4px rgba(212,232,255,.34))}
+    .cd-arena .arena-glow{animation:cdArenaGlow 5s ease-in-out infinite alternate}
+    .cd-enter-wrap{position:relative;z-index:3;margin-top:auto;padding-top:clamp(270px,48vh,430px)}
+    .cd-enter{border:1px solid rgba(158,190,255,.55);border-radius:999px;padding:17px 38px;min-width:min(100%,320px);background:linear-gradient(105deg,#3476ff,#1749d4);color:white;font-weight:850;font-size:13px;letter-spacing:.18em;box-shadow:0 12px 34px rgba(37,86,232,.42),inset 0 1px rgba(255,255,255,.25);cursor:pointer;transition:transform .2s,filter .2s,box-shadow .2s}
+    .cd-enter:hover{transform:translateY(-3px);filter:brightness(1.12);box-shadow:0 17px 42px rgba(37,86,232,.55)}
     .cd-enter:active{transform:scale(.98)}
-    .cd-enter .cd-arrow{display:inline-block;margin-left:10px;font-size:20px;vertical-align:-2px;transition:transform .2s}
+    .cd-enter .cd-arrow{display:inline-block;margin-left:10px;font-size:19px;vertical-align:-2px;transition:transform .2s}
     .cd-enter:hover .cd-arrow{transform:translateX(5px)}
-    .cd-foot{margin-top:38px;font-size:11px;letter-spacing:.25em;color:#69758d;text-transform:uppercase;animation:cdRise .8s .7s both}
-    @keyframes cdArrive{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
-    @keyframes cdRise{from{opacity:0;transform:translateY(17px)}to{opacity:1;transform:none}}
-    @keyframes cdFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
-    @keyframes cdRing{0%{transform:scale(.94);opacity:.65}100%{transform:scale(1.2);opacity:0}}
-    @keyframes cdAmbient{from{transform:translate(-2%,0) scale(.96)}to{transform:translate(2%,1%) scale(1.05)}}
-    @keyframes cdSweep{0%,22%{transform:translateX(-100%)}65%,100%{transform:translateX(100%)}}
-    @keyframes cdCourtSweep{0%,18%{transform:translateX(-100%)}70%,100%{transform:translateX(100%)}}
-    @keyframes cdCourtPulse{0%,100%{opacity:.42;transform:translate(-50%,-50%) scale(.96)}50%{opacity:.95;transform:translate(-50%,-50%) scale(1.04)}}
-    @media(max-height:700px){.cd-mark{width:78px;height:78px;font-size:40px;margin-bottom:28px}.cd-eyebrow{margin-bottom:18px}.cd-court{height:112px;margin:34px auto 30px}.cd-foot{margin-top:24px}}
-    @media(max-width:520px){#coachdeck-intro{padding:26px 22px}.cd-mark{width:104px;height:104px;margin-bottom:48px}.cd-eyebrow{font-size:11px;letter-spacing:.3em}.cd-court{height:145px;margin:50px auto 42px}.cd-foot{font-size:10px;letter-spacing:.2em}}
-    @media(prefers-reduced-motion:reduce){#coachdeck-intro:before,#coachdeck-intro:after,.cd-intro-inner,.cd-mark,.cd-mark:after,.cd-eyebrow,.cd-wordmark,.cd-tagline,.cd-court,.cd-court:before,.cd-court-glow,.cd-enter,.cd-foot{animation:none!important;transition:none!important}}
+    .cd-foot{position:relative;z-index:3;margin-top:17px;font-size:9px;letter-spacing:.26em;color:#8a9bad;text-transform:uppercase}
+    @keyframes cdArrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+    @keyframes cdSweep{0%,22%{transform:translateX(-100%)}70%,100%{transform:translateX(100%)}}
+    @keyframes cdArenaGlow{from{opacity:.78}to{opacity:1}}
+    @media(max-width:700px){#coachdeck-intro{padding:14px}.cd-intro-inner{min-height:calc(100vh - 28px);padding:24px 4px 12px}.cd-arena{top:48%;width:145vw;height:62vh}.cd-enter-wrap{padding-top:clamp(250px,46vh,390px)}.cd-enter{padding:15px 26px}.cd-foot{font-size:8px;letter-spacing:.18em}}
+    @media(max-height:620px){.cd-intro-inner{padding-top:12px}.cd-arena{height:72vh;top:48%}.cd-eyebrow{margin-bottom:7px}.cd-tagline{margin-top:8px}.cd-enter-wrap{padding-top:220px}.cd-enter{padding:12px 28px}.cd-foot{margin-top:10px}}
+    @media(prefers-reduced-motion:reduce){#coachdeck-intro:after,.cd-intro-inner,.cd-arena .arena-glow{animation:none!important;transition:none!important}}
+
 
 
     /* Team setup experience */
@@ -1383,13 +1380,58 @@
 
   <section id="coachdeck-intro" aria-label="Welcome to CoachDeck">
     <div class="cd-intro-inner">
-      <div class="cd-mark" aria-hidden="true">🏀</div>
-      <div class="cd-eyebrow">THE ASSISTANT COACH TOOLKIT</div>
-      <h1 class="cd-wordmark">COACH<span>DECK</span></h1>
-      <p class="cd-tagline">Your team. Your rotations. Your game.</p>
-      <div class="cd-court" aria-hidden="true"><div class="cd-court-glow"></div></div>
-      <button class="cd-enter" id="enterCoachDeck">ENTER COACHDECK <span class="cd-arrow">→</span></button>
-      <div class="cd-foot">Built for the moments that make the difference</div>
+      <div class="cd-brand">
+        <div class="cd-eyebrow">THE ASSISTANT COACH TOOLKIT</div>
+        <h1 class="cd-wordmark">COACH<span>DECK</span></h1>
+        <p class="cd-tagline">Plan. Prepare. Coach.</p>
+      </div>
+      <div class="cd-arena" aria-hidden="true">
+        <svg viewBox="0 0 1320 700" role="img" aria-label="">
+          <defs>
+            <linearGradient id="cdFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071a29"/><stop offset=".42" stop-color="#102c3b"/><stop offset="1" stop-color="#06121e"/></linearGradient>
+            <radialGradient id="cdSpot"><stop offset="0" stop-color="#e9f6ff" stop-opacity=".5"/><stop offset=".42" stop-color="#75b9e8" stop-opacity=".16"/><stop offset="1" stop-color="#4b9dd7" stop-opacity="0"/></radialGradient>
+            <linearGradient id="cdTimber" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#071522"/><stop offset=".5" stop-color="#244253"/><stop offset="1" stop-color="#071522"/></linearGradient>
+            <filter id="cdBlur"><feGaussianBlur stdDeviation="18"/></filter>
+          </defs>
+          <ellipse cx="660" cy="95" rx="390" ry="260" fill="url(#cdSpot)" class="arena-glow"/>
+          <ellipse cx="210" cy="355" rx="115" ry="170" fill="#ff6418" opacity=".14" filter="url(#cdBlur)"/>
+          <ellipse cx="1110" cy="355" rx="115" ry="170" fill="#ff6418" opacity=".14" filter="url(#cdBlur)"/>
+          <g opacity=".95">
+            <rect x="112" y="230" width="7" height="190" rx="3" fill="#ff8a32" class="light-bar"/>
+            <rect x="1201" y="230" width="7" height="190" rx="3" fill="#ff8a32" class="light-bar"/>
+            <path d="M115 420 L115 510 M1204 420 L1204 510" stroke="#ff6a1b" stroke-width="2" opacity=".35"/>
+          </g>
+          <path d="M0 435 L1320 435 L1320 700 L0 700Z" fill="url(#cdFloor)"/>
+          <path d="M0 435 L1320 435 L1320 700 L0 700Z" fill="url(#cdTimber)" opacity=".35"/>
+          <g opacity=".22" stroke="#8ab1c8" stroke-width="2">
+            <path d="M80 435 L0 700 M180 435 L100 700 M280 435 L220 700 M380 435 L340 700 M480 435 L460 700 M840 435 L860 700 M940 435 L980 700 M1040 435 L1100 700 M1140 435 L1220 700 M1240 435 L1320 700"/>
+            <path d="M0 495 H1320 M0 560 H1320 M0 635 H1320"/>
+          </g>
+          <g class="court-lines" fill="none" stroke="#d9e8f3" stroke-width="4" opacity=".88">
+            <path d="M65 478 Q660 300 1255 478 Q660 655 65 478Z"/>
+            <path d="M440 440 L880 440 L955 548 L365 548Z"/>
+            <path d="M500 440 Q660 520 820 440"/>
+            <path d="M455 548 Q660 650 865 548"/>
+            <path d="M520 440 Q660 365 800 440"/>
+            <path d="M365 548 L955 548"/>
+          </g>
+          <g stroke="#d5e5ef" fill="none" opacity=".92">
+            <path d="M585 100 L735 100 L735 188 L585 188Z" stroke-width="6"/>
+            <path d="M660 188 L660 225" stroke-width="6"/>
+            <path d="M640 188 L680 188" stroke-width="5"/>
+            <path d="M636 192 L684 192" stroke="#e4a18a" stroke-width="5"/>
+            <ellipse cx="660" cy="200" rx="24" ry="7" stroke="#ef8058" stroke-width="4"/>
+            <path d="M636 201 Q660 250 684 201 M642 204 L646 231 M651 206 L653 238 M660 207 L660 242 M669 206 L667 238 M678 204 L674 231" stroke-width="1.5" opacity=".55"/>
+          </g>
+          <path d="M660 100 L660 20 L690 20" stroke="#b5c8d8" stroke-width="5" opacity=".35"/>
+          <rect x="636" y="0" width="48" height="38" fill="#607d91" opacity=".4"/>
+          <ellipse cx="660" cy="437" rx="510" ry="20" fill="#7cb6d8" opacity=".09" filter="url(#cdBlur)"/>
+        </svg>
+      </div>
+      <div class="cd-enter-wrap">
+        <button class="cd-enter" id="enterCoachDeck">ENTER COACHDECK <span class="cd-arrow">→</span></button>
+        <div class="cd-foot">Built for the moments that make the difference</div>
+      </div>
     </div>
   </section>
   <section id="coachdeck-setup">
