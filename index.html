@@ -1332,7 +1332,11 @@
     .cd-tagline{font-size:clamp(13px,2vw,18px);color:#c0ccda;letter-spacing:.12em;margin:14px auto 0}
     .cd-arena{position:absolute;z-index:0;left:50%;top:48%;transform:translate(-50%,-50%);width:min(1120px,112vw);height:min(590px,76vh);pointer-events:none;filter:drop-shadow(0 28px 42px rgba(0,0,0,.45))}
     .cd-arena svg{width:100%;height:100%;display:block;overflow:visible}
-    .cd-arena .light-bar{filter:drop-shadow(0 0 8px #ff741b) drop-shadow(0 0 25px rgba(255,103,22,.9))}
+    .cd-arena .light-bar{filter:drop-shadow(0 0 8px #ff741b) drop-shadow(0 0 25px rgba(255,103,22,.9));transform-box:fill-box;transform-origin:center;animation:cdPillarPulse 4.8s ease-in-out infinite}
+    .cd-arena .light-bar.right{animation-delay:-2.4s}
+    .cd-arena .light-beam{transform-origin:center top;animation:cdBeamBreath 6s ease-in-out infinite alternate}
+    .cd-arena .light-beam.right{animation-delay:-3s}
+    .cd-arena .floor-reflection{transform-origin:center top;animation:cdReflection 5s ease-in-out infinite alternate}
     .cd-arena .court-lines{filter:drop-shadow(0 0 4px rgba(212,232,255,.34))}
     .cd-arena .arena-glow{animation:cdArenaGlow 5s ease-in-out infinite alternate}
     .cd-enter-wrap{position:relative;z-index:3;margin-top:auto;padding-top:clamp(270px,48vh,430px)}
@@ -1344,10 +1348,13 @@
     .cd-foot{position:relative;z-index:3;margin-top:17px;font-size:9px;letter-spacing:.26em;color:#8a9bad;text-transform:uppercase}
     @keyframes cdArrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
     @keyframes cdSweep{0%,22%{transform:translateX(-100%)}70%,100%{transform:translateX(100%)}}
-    @keyframes cdArenaGlow{from{opacity:.78}to{opacity:1}}
+    @keyframes cdArenaGlow{from{opacity:.68}to{opacity:1}}
+    @keyframes cdPillarPulse{0%,100%{opacity:.82;filter:drop-shadow(0 0 7px #ff741b) drop-shadow(0 0 20px rgba(255,103,22,.72))}50%{opacity:1;filter:drop-shadow(0 0 12px #ff8a32) drop-shadow(0 0 34px rgba(255,103,22,1))}}
+    @keyframes cdBeamBreath{0%{opacity:.42;transform:scaleX(.94)}100%{opacity:.78;transform:scaleX(1.06)}}
+    @keyframes cdReflection{0%{opacity:.32}100%{opacity:.62}}
     @media(max-width:700px){#coachdeck-intro{padding:14px}.cd-intro-inner{min-height:calc(100vh - 28px);padding:24px 4px 12px}.cd-arena{top:48%;width:145vw;height:62vh}.cd-enter-wrap{padding-top:clamp(250px,46vh,390px)}.cd-enter{padding:15px 26px}.cd-foot{font-size:8px;letter-spacing:.18em}}
     @media(max-height:620px){.cd-intro-inner{padding-top:12px}.cd-arena{height:72vh;top:48%}.cd-eyebrow{margin-bottom:7px}.cd-tagline{margin-top:8px}.cd-enter-wrap{padding-top:220px}.cd-enter{padding:12px 28px}.cd-foot{margin-top:10px}}
-    @media(prefers-reduced-motion:reduce){#coachdeck-intro:after,.cd-intro-inner,.cd-arena .arena-glow{animation:none!important;transition:none!important}}
+    @media(prefers-reduced-motion:reduce){#coachdeck-intro:after,.cd-intro-inner,.cd-arena .arena-glow,.cd-arena .light-bar,.cd-arena .light-beam,.cd-arena .floor-reflection{animation:none!important;transition:none!important}}
 
 
 
@@ -1397,8 +1404,11 @@
           <ellipse cx="210" cy="355" rx="115" ry="170" fill="#ff6418" opacity=".14" filter="url(#cdBlur)"/>
           <ellipse cx="1110" cy="355" rx="115" ry="170" fill="#ff6418" opacity=".14" filter="url(#cdBlur)"/>
           <g opacity=".95">
+            <path class="light-beam" d="M115 225 L38 440 L192 440Z" fill="#ff741b" opacity=".12"/>
+            <path class="light-beam right" d="M1204 225 L1127 440 L1281 440Z" fill="#ff741b" opacity=".12"/>
             <rect x="112" y="230" width="7" height="190" rx="3" fill="#ff8a32" class="light-bar"/>
-            <rect x="1201" y="230" width="7" height="190" rx="3" fill="#ff8a32" class="light-bar"/>
+            <rect x="1201" y="230" width="7" height="190" rx="3" fill="#ff8a32" class="light-bar right"/>
+            <path class="floor-reflection" d="M115 420 L45 700 L185 700Z M1204 420 L1134 700 L1274 700Z" fill="#ff6a1b" opacity=".2"/>
             <path d="M115 420 L115 510 M1204 420 L1204 510" stroke="#ff6a1b" stroke-width="2" opacity=".35"/>
           </g>
           <path d="M0 435 L1320 435 L1320 700 L0 700Z" fill="url(#cdFloor)"/>
