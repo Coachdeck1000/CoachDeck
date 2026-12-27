@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CoachDeck Welcome Preview</title>
+  <style>
+    :root {
+      --bg-top: #05131f;
+      --bg-bottom: #01060d;
+      --text: #f8fafc;
+      --muted: #c0ccda;
+      --blue: #4f86ff;
+      --blue-dark: #1e40af;
+      --orange: #ff7a1a;
+      --orange-soft: rgba(255, 122, 26, 0.24);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(63, 128, 210, 0.18), transparent 28%),
+        linear-gradient(180deg, var(--bg-top) 0%, #03101a 48%, var(--bg-bottom) 100%);
+      color: var(--text);
+      overflow: hidden;
+    }
+    .intro {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+      position: relative;
+      isolation: isolate;
+    }
+    .intro::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(108deg, transparent 28%, rgba(110, 176, 255, 0.08) 49%, transparent 70%);
+      transform: translateX(-120%);
+      animation: sweep 9s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .inner {
+      width: min(100%, 1100px);
+      min-height: min(92vh, 900px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      text-align: center;
+      z-index: 1;
+      animation: rise 900ms cubic-bezier(.2,.8,.2,1) both;
+    }
+    .brand {
+      padding-top: clamp(10px, 3vh, 28px);
+      position: relative;
+      z-index: 3;
+    }
+    .eyebrow {
+      margin-bottom: 14px;
+      font-size: clamp(10px, 1.15vw, 13px);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .42em;
+      color: #c7d6e7;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(54px, 10vw, 108px);
+      line-height: .95;
+      text-transform: uppercase;
+      font-weight: 950;
+      letter-spacing: .04em;
+      text-shadow: 0 10px 32px rgba(0,0,0,.45);
+    }
+    h1 span {
+      color: var(--blue);
+      text-shadow: 0 0 26px rgba(79, 134, 255, 0.45);
+    }
+    .tagline {
+      margin: 18px 0 0;
+      font-size: clamp(18px, 2vw, 24px);
+      letter-spacing: .18em;
+      color: var(--muted);
+    }
+    .arena-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .arena {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      width: min(1180px, 112vw);
+      height: min(760px, 72vh);
+      filter: drop-shadow(0 28px 48px rgba(0,0,0,.42));
+      animation: breathe 6s ease-in-out infinite alternate;
+    }
+    .arena svg { width: 100%; height: 100%; display: block; overflow: visible; }
+    .light-bar {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulse 4.6s ease-in-out infinite;
+      filter: drop-shadow(0 0 8px #ff8c3a) drop-shadow(0 0 22px rgba(255,122,26,.95)) drop-shadow(0 0 56px rgba(255,122,26,.48));
+    }
+    .light-bar.right { animation-delay: -2.3s; }
+    .beam { animation: beam 5.6s ease-in-out infinite alternate; }
+    .beam.right { animation-delay: -2.8s; }
+    .glow-left, .glow-right { animation: glow 6s ease-in-out infinite alternate; }
+    .glow-right { animation-delay: -3s; }
+    .spotlight { animation: glow 7s ease-in-out infinite alternate; }
+    .centre-shine { animation: centreGlow 6s ease-in-out infinite alternate; }
+    .action-wrap {
+      margin-top: auto;
+      padding-top: clamp(320px, 50vh, 500px);
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      z-index: 3;
+    }
+    .enter-btn {
+      min-width: min(88vw, 420px);
+      padding: 18px 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(190, 214, 255, 0.58);
+      background: linear-gradient(105deg, #4f86ff, #2558db 58%, #1a3eaf 100%);
+      color: white;
+      text-decoration: none;
+      text-transform: uppercase;
+      font-weight: 850;
+      font-size: clamp(14px, 1.35vw, 18px);
+      letter-spacing: .20em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      box-shadow: 0 12px 32px rgba(37,99,235,.46), 0 0 24px rgba(37,99,235,.34), inset 0 1px 0 rgba(255,255,255,.18);
+      transition: transform .22s ease, filter .22s ease, box-shadow .22s ease;
+    }
+    .enter-btn:hover {
+      transform: translateY(-3px) scale(1.01);
+      filter: brightness(1.08);
+      box-shadow: 0 18px 40px rgba(37,99,235,.56), 0 0 34px rgba(37,99,235,.40), inset 0 1px 0 rgba(255,255,255,.22);
+    }
+    .enter-btn:active { transform: scale(.985); }
+    .arrow { font-size: 1.35em; transition: transform .22s ease; }
+    .enter-btn:hover .arrow { transform: translateX(6px); }
+    .foot {
+      margin-top: 18px;
+      font-size: clamp(8px, .8vw, 11px);
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: #8fa0b3;
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes sweep {
+      0%, 20% { transform: translateX(-120%); }
+      68%, 100% { transform: translateX(120%); }
+    }
+    @keyframes breathe {
+      from { transform: translate(-50%, -50%) scale(1); }
+      to { transform: translate(-50%, -50%) scale(1.012); }
+    }
+    @keyframes pulse {
+      0%,100% { opacity: .78; }
+      50% { opacity: 1; }
+    }
+    @keyframes beam {
+      from { opacity: .16; }
+      to { opacity: .34; }
+    }
+    @keyframes glow {
+      from { opacity: .56; }
+      to { opacity: .92; }
+    }
+    @keyframes centreGlow {
+      from { opacity: .18; }
+      to { opacity: .38; }
+    }
+    @media (max-width: 900px) {
+      .arena { width: 140vw; height: 64vh; top: 50%; }
+      .action-wrap { padding-top: clamp(280px, 46vh, 420px); }
+      .tagline { letter-spacing: .12em; }
+    }
+    @media (max-width: 640px) {
+      .inner { min-height: calc(100vh - 24px); }
+      .arena { width: 165vw; height: 58vh; top: 49%; }
+      .action-wrap { padding-top: clamp(240px, 39vh, 340px); }
+      .enter-btn { min-width: min(88vw, 380px); padding: 17px 24px; letter-spacing: .16em; }
+      .foot { line-height: 1.5; max-width: 90vw; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .intro::after, .inner, .arena, .light-bar, .beam, .glow-left, .glow-right, .spotlight, .centre-shine { animation: none !important; }
+      .enter-btn, .arrow { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="intro" aria-label="CoachDeck welcome screen preview">
+    <div class="inner">
+      <header class="brand">
+        <div class="eyebrow">The Assistant Coach Toolkit</div>
+        <h1>Coach<span>Deck</span></h1>
+        <p class="tagline">Plan. Prepare. Coach.</p>
+      </header>
+
+      <div class="arena-wrap" aria-hidden="true">
+        <div class="arena">
+          <svg viewBox="0 0 1320 760" role="img" aria-label="Cinematic basketball court">
+            <defs>
+              <linearGradient id="bgFade" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#081624" />
+                <stop offset="0.58" stop-color="#04101a" />
+                <stop offset="1" stop-color="#02070d" />
+              </linearGradient>
+              <linearGradient id="woodTone" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#17384c" />
+                <stop offset="0.55" stop-color="#112b3d" />
+                <stop offset="1" stop-color="#081623" />
+              </linearGradient>
+              <radialGradient id="roofGlow" cx="50%" cy="0%" r="50%">
+                <stop offset="0" stop-color="#dff4ff" stop-opacity=".58" />
+                <stop offset=".2" stop-color="#8fcaf0" stop-opacity=".20" />
+                <stop offset=".7" stop-color="#6ca6da" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="orangeMist" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#ff7a1a" stop-opacity=".48" />
+                <stop offset=".36" stop-color="#ff7a1a" stop-opacity=".22" />
+                <stop offset="1" stop-color="#ff7a1a" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="blueShine" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#9fd3ff" stop-opacity=".4" />
+                <stop offset=".28" stop-color="#6eb1eb" stop-opacity=".16" />
+                <stop offset="1" stop-color="#6eb1eb" stop-opacity="0" />
+              </radialGradient>
+              <filter id="blur24"><feGaussianBlur stdDeviation="24" /></filter>
+              <filter id="blur12"><feGaussianBlur stdDeviation="12" /></filter>
+              <pattern id="woodPlanks" width="52" height="260" patternUnits="userSpaceOnUse">
+                <rect width="52" height="260" fill="rgba(255,255,255,0.03)" />
+                <rect x="0" width="2" height="260" fill="rgba(255,255,255,0.05)" />
+                <rect x="26" width="1" height="260" fill="rgba(255,255,255,0.03)" />
+              </pattern>
+            </defs>
+
+            <rect width="1320" height="760" fill="url(#bgFade)" />
+            <ellipse class="spotlight" cx="660" cy="70" rx="340" ry="230" fill="url(#roofGlow)" />
+
+            <ellipse class="glow-left" cx="154" cy="340" rx="135" ry="165" fill="url(#orangeMist)" filter="url(#blur24)" />
+            <ellipse class="glow-right" cx="1166" cy="340" rx="135" ry="165" fill="url(#orangeMist)" filter="url(#blur24)" />
+
+            <path class="beam" d="M145 212 L78 500 L212 500 Z" fill="#ff7a1a" opacity=".18" />
+            <path class="beam right" d="M1175 212 L1108 500 L1242 500 Z" fill="#ff7a1a" opacity=".18" />
+            <rect x="145" y="232" width="9" height="216" rx="5" fill="#fff0d9" opacity=".95" class="light-bar" />
+            <rect x="1166" y="232" width="9" height="216" rx="5" fill="#fff0d9" opacity=".95" class="light-bar right" />
+
+            <path d="M0 510 Q660 474 1320 510 L1320 760 L0 760 Z" fill="url(#woodTone)" />
+            <path d="M0 512 Q660 476 1320 512 L1320 760 L0 760 Z" fill="url(#woodPlanks)" opacity=".55" />
+
+            <ellipse class="centre-shine" cx="660" cy="650" rx="180" ry="80" fill="url(#blueShine)" filter="url(#blur12)" />
+            <ellipse cx="154" cy="560" rx="84" ry="160" fill="#ff7a1a" opacity=".18" filter="url(#blur24)" />
+            <ellipse cx="1166" cy="560" rx="84" ry="160" fill="#ff7a1a" opacity=".18" filter="url(#blur24)" />
+
+            <g stroke="#eef4fb" stroke-width="5" fill="none" opacity=".98">
+              <path d="M90 590 Q660 462 1230 590" />
+              <path d="M380 596 L940 596" />
+              <path d="M475 524 L845 524" />
+              <path d="M475 524 L475 596" />
+              <path d="M845 524 L845 596" />
+              <path d="M550 480 A110 64 0 0 0 770 480" />
+              <path d="M530 596 A130 74 0 0 0 790 596" />
+              <path d="M475 596 A185 90 0 0 0 845 596" opacity=".85" />
+              <path d="M395 572 L475 572" opacity=".9" />
+              <path d="M395 550 L475 550" opacity=".9" />
+              <path d="M845 550 L925 550" opacity=".9" />
+              <path d="M845 572 L925 572" opacity=".9" />
+            </g>
+
+            <g>
+              <rect x="607" y="130" width="106" height="13" rx="4" fill="#0d1724" />
+              <rect x="653" y="143" width="14" height="190" fill="#111d29" />
+              <rect x="560" y="168" width="200" height="136" fill="none" stroke="#cfd7df" stroke-width="6" />
+              <rect x="620" y="206" width="80" height="62" fill="none" stroke="#d8e0e8" stroke-width="5" />
+              <ellipse cx="660" cy="278" rx="26" ry="8" fill="none" stroke="#e4762c" stroke-width="5" />
+              <path d="M636 282 L641 312 M646 282 L649 316 M656 282 L656 319 M664 282 L661 319 M674 282 L669 316 M683 282 L676 312" stroke="#d9dee5" stroke-width="2.8" stroke-linecap="round" opacity=".8" />
+              <path d="M618 304 L702 304" stroke="#0d1724" stroke-width="6" opacity=".55" />
+              <path d="M625 304 L696 304" stroke="#091119" stroke-width="10" opacity=".22" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div class="action-wrap">
+        <a class="enter-btn" href="./index.html">Enter CoachDeck <span class="arrow">→</span></a>
+        <div class="foot">Built for the moments that make the difference</div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
