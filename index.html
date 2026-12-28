@@ -1361,7 +1361,7 @@
 
 
     /* Team setup experience */
-    #coachdeck-setup{display:none;min-height:100svh;position:relative;z-index:2;padding:34px 18px 60px;background:radial-gradient(ellipse at 50% 0%,rgba(37,86,232,.18),transparent 48%),#070c1c;color:#f8fafc}
+    #coachdeck-setup{display:none;min-height:100svh;position:relative;z-index:10000;isolation:isolate;padding:34px 18px 60px;background:#070c1c;color:#f8fafc}
     .cd-setup-wrap{width:min(100%,680px);margin:0 auto;animation:cdArrive .55s both}
     .cd-setup-top{display:flex;align-items:center;gap:13px;margin-bottom:28px}
     .cd-setup-icon{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#ff8a26,#e85b0b);display:grid;place-items:center;font-size:25px;box-shadow:0 8px 24px rgba(249,115,22,.2)}
@@ -1376,7 +1376,7 @@
     .cd-grid-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
     .cd-grid-two>div{min-width:0}
     .cd-field{display:block;min-width:0;max-width:100%;font-size:16px}
-    .cd-field[type="date"]{color-scheme:dark;min-height:54px}
+    .cd-field[type="date"]{color-scheme:dark;display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;min-height:54px;padding-right:10px;-webkit-appearance:none;appearance:none}
     .cd-roster-help{font-size:12px;color:#8794ab;line-height:1.5;margin:-7px 0 12px}
     #cd-roster{min-height:210px;resize:vertical;line-height:1.65;font-size:14px}
     .cd-setup-actions{display:flex;gap:12px;margin-top:20px}
