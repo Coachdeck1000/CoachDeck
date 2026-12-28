@@ -1373,7 +1373,10 @@
     .cd-field-label{display:block;color:#aebbd0;font-size:11px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;margin:15px 0 8px}
     .cd-field{width:100%;border:1px solid rgba(148,163,184,.3);border-radius:12px;padding:14px 15px;background:#070e20;color:#f8fafc;font:inherit;outline:none}
     .cd-field:focus{border-color:#4775ff;box-shadow:0 0 0 3px rgba(71,117,255,.14)}
-    .cd-grid-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .cd-grid-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .cd-grid-two>div{min-width:0}
+    .cd-field{display:block;min-width:0;max-width:100%;font-size:16px}
+    .cd-field[type="date"]{color-scheme:dark;min-height:54px}
     .cd-roster-help{font-size:12px;color:#8794ab;line-height:1.5;margin:-7px 0 12px}
     #cd-roster{min-height:210px;resize:vertical;line-height:1.65;font-size:14px}
     .cd-setup-actions{display:flex;gap:12px;margin-top:20px}
@@ -1381,7 +1384,19 @@
     .cd-setup-btn.primary{border:0;background:linear-gradient(105deg,#3268ff,#194bdc);box-shadow:0 10px 28px rgba(37,86,232,.28)}
     .cd-setup-note{font-size:11px;color:#75829b;text-align:center;margin-top:15px}
     #cd-custom-fields{display:none;margin-top:8px;padding-top:12px;border-top:1px solid rgba(148,163,184,.15)}
-    @media(max-width:480px){.cd-setup-card{padding:18px}.cd-grid-two{grid-template-columns:1fr 1fr}.cd-setup-actions{flex-direction:column}}
+    @media(max-width:600px){
+      #coachdeck-setup{padding:24px 14px 48px}
+      .cd-setup-wrap{width:100%;max-width:100%}
+      .cd-setup-top{gap:12px;margin-bottom:22px}
+      .cd-setup-title{font-size:clamp(27px,7vw,34px);line-height:1.12}
+      .cd-setup-sub{font-size:15px;line-height:1.6;margin-bottom:22px}
+      .cd-setup-card{padding:18px;margin-bottom:14px;border-radius:20px}
+      .cd-grid-two{grid-template-columns:minmax(0,1fr);gap:0}
+      .cd-grid-two>div{width:100%}
+      .cd-field{width:100%;min-width:0}
+      .cd-setup-actions{flex-direction:column}
+    }
+    @media(min-width:601px) and (max-width:760px){.cd-grid-two{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
   </style>
 </head>
 
