@@ -1330,8 +1330,8 @@
     .cd-wordmark{font-size:clamp(40px,7vw,68px);line-height:1;font-weight:950;letter-spacing:.055em;margin:0;text-shadow:0 8px 35px rgba(0,0,0,.5)}
     .cd-wordmark span{color:#4c83ff;text-shadow:0 0 34px rgba(76,131,255,.36)}
     .cd-tagline{font-size:clamp(13px,2vw,18px);color:#c0ccda;letter-spacing:.12em;margin:14px auto 0}
-    .cd-arena{position:absolute;z-index:0;left:50%;top:48%;transform:translate(-50%,-50%);width:min(1120px,112vw);height:min(590px,76vh);pointer-events:none;filter:drop-shadow(0 28px 42px rgba(0,0,0,.45))}
-    .cd-arena svg{width:100%;height:100%;display:block;overflow:visible}
+    .cd-arena{position:absolute;z-index:0;left:50%;top:48%;transform:translate(-50%,-50%);width:min(1120px,112vw);height:min(590px,76vh);pointer-events:none;background-image:url('./coachdeck-arena-bg-spotlights.jpg');background-size:cover;background-position:center center;background-repeat:no-repeat;filter:drop-shadow(0 28px 42px rgba(0,0,0,.45))}
+    .cd-arena svg{display:none}
     .cd-arena .light-bar{filter:drop-shadow(0 0 8px #ff741b) drop-shadow(0 0 25px rgba(255,103,22,.9));transform-box:fill-box;transform-origin:center;animation:cdPillarPulse 4.8s ease-in-out infinite}
     .cd-arena .light-bar.right{animation-delay:-2.4s}
     .cd-arena .light-beam{transform-origin:center top;animation:cdBeamBreath 6s ease-in-out infinite alternate}
@@ -1352,7 +1352,7 @@
     @keyframes cdPillarPulse{0%,100%{opacity:.82;filter:drop-shadow(0 0 7px #ff741b) drop-shadow(0 0 20px rgba(255,103,22,.72))}50%{opacity:1;filter:drop-shadow(0 0 12px #ff8a32) drop-shadow(0 0 34px rgba(255,103,22,1))}}
     @keyframes cdBeamBreath{0%{opacity:.42;transform:scaleX(.94)}100%{opacity:.78;transform:scaleX(1.06)}}
     @keyframes cdReflection{0%{opacity:.32}100%{opacity:.62}}
-    @media(max-width:700px){#coachdeck-intro{padding:12px}.cd-intro-inner{min-height:calc(100svh - 24px);min-height:calc(100vh - 24px);padding:24px 4px 12px;justify-content:flex-start}.cd-brand{margin-top:2px}.cd-arena{top:47%;width:160vw;height:66vh;max-height:610px}.cd-enter-wrap{padding-top:clamp(205px,35vh,300px);margin-top:auto}.cd-enter{padding:15px 26px}.cd-foot{font-size:8px;letter-spacing:.16em;margin-top:13px}}
+    @media(max-width:700px){#coachdeck-intro{padding:12px}.cd-intro-inner{min-height:calc(100svh - 24px);min-height:calc(100vh - 24px);padding:24px 4px 12px;justify-content:flex-start}.cd-brand{margin-top:2px}.cd-arena{top:47%;width:160vw;height:66vh;max-height:610px;background-image:url('./coachdeck-arena-portrait.png');background-position:center center}.cd-enter-wrap{padding-top:clamp(205px,35vh,300px);margin-top:auto}.cd-enter{padding:15px 26px}.cd-foot{font-size:8px;letter-spacing:.16em;margin-top:13px}}
     @media(max-width:430px){.cd-arena{width:174vw;height:64vh;top:47%}.cd-enter-wrap{padding-top:clamp(190px,32vh,270px)}.cd-tagline{letter-spacing:.08em}.cd-enter{min-width: min(88vw,340px)}}
     @media(max-height:760px) and (max-width:700px){.cd-arena{height:60vh;top:46%}.cd-enter-wrap{padding-top:clamp(170px,29vh,230px)}}
     @media(max-height:620px){.cd-intro-inner{padding-top:12px}.cd-arena{height:72vh;top:48%}.cd-eyebrow{margin-bottom:7px}.cd-tagline{margin-top:8px}.cd-enter-wrap{padding-top:220px}.cd-enter{padding:12px 28px}.cd-foot{margin-top:10px}}
