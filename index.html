@@ -1397,6 +1397,10 @@
       .cd-setup-actions{flex-direction:column}
     }
     @media(min-width:601px) and (max-width:760px){.cd-grid-two{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+    .formation-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:100%}
+    .formation-label{font-size:10px;font-weight:850;letter-spacing:.16em;color:#9eb0ca}
+    .formation-select{min-height:40px;max-width:220px;color:#f8fafc;background:#0b1930;border:1px solid #536783;border-radius:12px;padding:8px 12px}
+    @media(max-width:600px){.formation-controls{display:grid;grid-template-columns:1fr 1fr;width:100%}.formation-label{grid-column:1/-1}.formation-select{width:100%;max-width:none;min-width:0}.formation-controls .btn{width:100%;min-width:0;padding:9px 7px;font-size:11px}}
     /* CoachDeck V1 responsive game-day design */
     :root{color-scheme:dark;--cd-navy:#07152b;--cd-panel:#0d1b33;--cd-blue:#2458e8;--cd-orange:#f47721;--cd-line:rgba(148,163,184,.24);--cd-muted:#9eb0ca}
     html{min-height:100%;background:#050d1c}
@@ -1717,12 +1721,13 @@
             <div class="panel-title">Full Court Board</div>
             <div class="panel-sub">Drag the current five into position. Updates automatically after subs.</div>
           </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn small" id="fiveOutSetupBtn">5-Out Setup</button>
-            <button class="btn small" id="earlyCourtSetupBtn">Early</button>
-            <button class="btn small" id="breakerSetupBtn">Breaker</button>
-            <button class="btn small" id="resetCourtPositionsBtn">Reset Spots</button>
-            <button class="btn small" id="resetBallBtn">Reset Ball</button>
+          <div class="formation-controls">
+            <label class="formation-label" for="formationType">BOARD SETUP</label>
+            <select id="formationType" class="btn small formation-select"><option value="offence">Offence</option><option value="defence">Defence</option></select>
+            <select id="formationSelect" class="btn small formation-select" aria-label="Choose formation"></select>
+            <button class="btn small primary" id="applyFormationBtn">Apply formation</button>
+            <button class="btn small" id="resetCourtPositionsBtn">Reset spots</button>
+            <button class="btn small" id="resetBallBtn">Reset ball</button>
           </div>
         </div>
 
@@ -2120,6 +2125,46 @@ function clearSavedState() {
         state.fullCourtPositions[id] = { ...DEFAULT_COURT_POSITIONS[index] };
       });
       renderFullCourt();
+    }
+
+    const COACHDECK_FORMATIONS = {
+      offence: {
+        '5-Out Motion': [{x:50,y:39},{x:20,y:29},{x:80,y:29},{x:8,y:10},{x:92,y:10}],
+        '4-Out 1-In': [{x:50,y:38},{x:18,y:28},{x:82,y:28},{x:50,y:13},{x:9,y:9}],
+        '3-Out 2-In': [{x:50,y:38},{x:20,y:27},{x:80,y:27},{x:35,y:13},{x:65,y:13}],
+        '1-4 High': [{x:50,y:40},{x:12,y:31},{x:35,y:31},{x:65,y:31},{x:88,y:31}],
+        'Horns': [{x:50,y:40},{x:27,y:25},{x:73,y:25},{x:10,y:9},{x:90,y:9}]
+      },
+      defence: {
+        'Man-to-Man': [{x:25,y:65},{x:75,y:65},{x:17,y:80},{x:50,y:83},{x:83,y:80}],
+        '2-3 Zone': [{x:25,y:66},{x:75,y:66},{x:15,y:82},{x:50,y:84},{x:85,y:82}],
+        'Full-Court Press': [{x:50,y:17},{x:25,y:35},{x:75,y:35},{x:30,y:65},{x:70,y:65}]
+      }
+    };
+
+    function populateFormationSelect() {
+      const type = document.getElementById('formationType');
+      const select = document.getElementById('formationSelect');
+      if (!type || !select) return;
+      const names = Object.keys(COACHDECK_FORMATIONS[type.value]);
+      select.innerHTML = names.map(name => '<option value="'+name.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'">'+name+'</option>').join('');
+    }
+
+    function applySelectedFormation() {
+      const type = document.getElementById('formationType').value;
+      const name = document.getElementById('formationSelect').value;
+      const spots = COACHDECK_FORMATIONS[type]?.[name];
+      if (!spots || state.onCourt.length !== 5) return;
+      state.fullCourtPositions = {};
+      state.onCourt.forEach((id,index) => {
+        state.fullCourtPositions[id] = {...spots[index]};
+      });
+      // Put the ball near the point/initiator for the selected set.
+      state.fullCourtBallPosition = type === 'offence' ? {x:50,y:46} : {x:50,y:55};
+      renderFullCourt();
+      saveState();
+      const note = document.querySelector('.full-court-note');
+      if (note) note.textContent = name + ' · Five players positioned. Drag any magnet to customise.';
     }
 
     function setupFiveOut() {
@@ -3609,20 +3654,9 @@ function renderOffensivePlay(){
       showSuggestedSub();
     });
 
-    document.getElementById('fiveOutSetupBtn').addEventListener('click', () => {
-      setupFiveOut();
-      flashElement(document.getElementById('fiveOutSetupBtn'), 'btn-haptic', 150);
-    });
-
-    document.getElementById('earlyCourtSetupBtn').addEventListener('click', () => {
-      setupEarlyOffence();
-      flashElement(document.getElementById('earlyCourtSetupBtn'), 'btn-haptic', 150);
-    });
-
-    document.getElementById('breakerSetupBtn').addEventListener('click', () => {
-      setupBreakerInbound();
-      flashElement(document.getElementById('breakerSetupBtn'), 'btn-haptic', 150);
-    });
+    document.getElementById('formationType').addEventListener('change', populateFormationSelect);
+    document.getElementById('applyFormationBtn').addEventListener('click', applySelectedFormation);
+    populateFormationSelect();
 
     function setupBreakerInbound() {
       // Baseline inbound formation based on the supplied reference image.
