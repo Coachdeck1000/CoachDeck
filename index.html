@@ -1397,6 +1397,95 @@
       .cd-setup-actions{flex-direction:column}
     }
     @media(min-width:601px) and (max-width:760px){.cd-grid-two{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+    /* CoachDeck V1 responsive game-day design */
+    :root{color-scheme:dark;--cd-navy:#07152b;--cd-panel:#0d1b33;--cd-blue:#2458e8;--cd-orange:#f47721;--cd-line:rgba(148,163,184,.24);--cd-muted:#9eb0ca}
+    html{min-height:100%;background:#050d1c}
+    body{min-height:100vh;padding:clamp(10px,2vw,24px);background:radial-gradient(ellipse at 50% 0%,#1a2b46 0%,#071225 48%,#030812 100%);color:#f8fafc}
+    #coachdeck-app{width:100%;min-width:0}
+    .app-shell{width:100%;max-width:1440px;margin:0 auto;padding:clamp(14px,2vw,28px);border-radius:26px;background:linear-gradient(155deg,#081329 0%,#040b1b 72%);border:1px solid var(--cd-line);box-shadow:0 24px 70px rgba(0,0,0,.42)}
+    .top-row{align-items:center;gap:20px;padding-bottom:16px;border-bottom:1px solid var(--cd-line)}
+    .title-block{gap:14px;min-width:0}
+    .app-icon{width:54px;height:54px;flex:0 0 54px;border-radius:17px;background:linear-gradient(145deg,#ff922e,var(--cd-orange) 65%,#d94b0b);box-shadow:0 9px 24px rgba(244,119,33,.22)}
+    .title-text h1{font-size:clamp(17px,2vw,25px);letter-spacing:.14em}
+    .title-text span{display:block;margin-top:5px;font-size:clamp(11px,1.2vw,14px);color:var(--cd-muted)}
+    .team-select-wrap{margin-left:0}
+    .team-select{font-size:14px;padding:9px 14px;max-width:220px;background:#0b1930;border-color:#536783}
+    .clock-block{min-width:260px;text-align:right}
+    .clock-label,.team-select-label{font-weight:800;letter-spacing:.18em;color:#9eb0ca}
+    .clock-display{font-size:clamp(32px,4vw,48px);font-weight:800;letter-spacing:.02em;margin:2px 0}
+    .btn{min-height:40px;padding:9px 17px;font-size:13px;background:#0b1930;border-color:#536783}
+    .btn.primary{background:linear-gradient(110deg,#3474ff,var(--cd-blue));box-shadow:0 8px 22px rgba(36,88,232,.26)}
+    .mode-toggle{justify-content:flex-end;gap:8px}
+    .mode-pill{min-height:40px;padding:9px 16px;font-size:13px;font-weight:750;border-color:#536783;background:#0b1930}
+    .mode-pill.active{background:linear-gradient(110deg,#3474ff,var(--cd-blue));box-shadow:0 7px 20px rgba(36,88,232,.24)}
+    .page-toggle{width:100%;display:flex;justify-content:flex-start;flex-wrap:wrap;margin:14px 0 18px;padding:7px;border-radius:16px;background:#0b1930;border:1px solid var(--cd-line)}
+    .panel{background:linear-gradient(155deg,#0d1b33,#081329);border:1px solid var(--cd-line);border-radius:20px;box-shadow:0 12px 30px rgba(0,0,0,.18);padding:clamp(14px,1.5vw,22px)}
+    .panel-title{font-size:15px;font-weight:850;letter-spacing:.04em}
+    .panel-sub,.minutes-sub,.bench-tip,.footnote{color:var(--cd-muted)}
+    .layout-grid{grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:16px;align-items:start}
+    #cd-game-banner{background:#101f3d!important;border-color:rgba(56,105,238,.42)!important;border-radius:16px!important;padding:14px 18px!important}
+    .court-wrapper,.bench-wrapper{border-radius:16px}
+    .full-court-wrap{width:100%;max-width:100%}
+    .full-court{width:100%;max-width:100%;margin-inline:auto}
+    .minutes-row,.bench-card{border-color:var(--cd-line)}
+    button,select,textarea,input{touch-action:manipulation}
+    button:focus-visible,select:focus-visible{outline:3px solid rgba(96,165,250,.75);outline-offset:2px}
+    @media(min-width:1100px){
+      .app-shell{padding:26px 30px 30px}
+      #rotationPage .layout-grid{grid-template-columns:minmax(0,1.2fr) minmax(360px,.8fr)}
+      #courtPage>.panel{padding:24px}
+      #courtPage .full-court{max-height:calc(100vh - 260px)}
+    }
+    @media(max-width:900px){
+      body{padding:10px}
+      .app-shell{padding:16px;border-radius:22px}
+      .top-row{align-items:flex-start}
+      .clock-block{min-width:0;text-align:left}
+      .layout-grid{grid-template-columns:minmax(0,1fr)}
+    }
+    @media(max-width:600px){
+      body{padding:0;background:#071225}
+      .app-shell{padding:14px 12px 24px;border-radius:0;border:0;box-shadow:none;min-height:100vh}
+      .top-row{display:flex;flex-direction:column;align-items:stretch;gap:16px;margin-bottom:14px}
+      .top-row>div:first-child{display:flex!important;flex-direction:column;align-items:stretch!important;gap:12px!important}
+      .title-block{align-items:center}
+      .app-icon{width:46px;height:46px;flex-basis:46px}
+      .title-text h1{font-size:17px;letter-spacing:.11em}
+      .title-text span{font-size:11px;line-height:1.4}
+      .team-select-wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+      .team-select{width:auto;max-width:65%;font-size:14px}
+      .clock-block{width:100%;padding:14px;border:1px solid var(--cd-line);border-radius:18px;background:#0b1930}
+      .clock-display{font-size:42px}
+      .clock-block>div:nth-of-type(3){display:flex;gap:8px;flex-wrap:wrap}
+      .clock-block>div:nth-of-type(3) .btn{flex:1}
+      .mode-toggle{justify-content:flex-start}
+      .mode-toggle .mode-pill{flex:1;min-width:0;padding:9px 8px;font-size:11px}
+      .page-toggle{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:6px}
+      .page-toggle .mode-pill{width:100%;font-size:11px;padding:10px 7px;line-height:1.25}
+      #cd-game-banner{font-size:12px!important;line-height:1.5}
+      .panel{padding:13px;border-radius:17px}
+      .layout-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+      .panel-header,.minutes-header{gap:10px;align-items:flex-start}
+      .panel-header{flex-wrap:wrap}
+      .bench-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .bench-card{min-width:0}
+      .segment-row{gap:8px;flex-wrap:wrap}
+      .segment-buttons{flex-wrap:wrap}
+      .full-court-wrap{overflow:visible}
+      .full-court{min-width:0}
+      .court-player{width:clamp(40px,11vw,52px);height:clamp(40px,11vw,52px)}
+      .court-player-name{font-size:9px}
+      .full-court-toolbar>div{flex-wrap:wrap}
+      .btn{min-height:42px}
+    }
+    @media(orientation:landscape) and (min-width:700px) and (max-height:650px){
+      body{padding:8px}
+      .app-shell{padding:14px 18px}
+      .top-row{margin-bottom:10px}
+      .clock-display{font-size:32px}
+      .panel{padding:12px}
+      #courtPage .full-court{max-height:calc(100vh - 210px)}
+    }
   </style>
 </head>
 
@@ -1546,12 +1635,8 @@
 
     <div id="cd-game-banner" style="display:none;margin:0 0 16px;padding:12px 16px;border:1px solid rgba(71,117,255,.28);border-radius:14px;background:rgba(18,31,64,.65);color:#cbd5e1;font-size:13px;gap:10px;align-items:center;flex-wrap:wrap"><strong id="cd-banner-team" style="color:#fff"></strong><span id="cd-banner-opponent"></span><span id="cd-banner-date"></span><span id="cd-banner-venue" style="color:#93a4c2"></span><button type="button" id="cd-edit-game" class="btn small" style="margin-left:auto">Edit setup</button></div>
     <div class="mode-toggle page-toggle" id="pageToggle">
-      <button class="mode-pill active" data-page="rotation">Rotation</button>
+      <button class="mode-pill active" data-page="rotation">Rotation Tracker</button>
       <button class="mode-pill" data-page="court">Full Court Magnetic Board</button>
-      <button class="mode-pill" data-page="opposition">Opposition Defence</button>
-      <button class="mode-pill" data-page="offence">Offensive Playbook</button>
-      <button class="mode-pill" data-page="focus" type="button">Game Focus</button>
-      <button class="mode-pill" data-page="review" type="button">Game Review</button>
     </div>
 
     <div id="rotationPage">
