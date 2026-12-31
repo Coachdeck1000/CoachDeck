@@ -3083,8 +3083,17 @@ function renderOffensivePlay(){
 
     setInterval(tick, 1000);
 
+    function hasGameProgress() {
+      return state.running ||
+        state.clockSeconds < MODES[state.mode].segmentLength ||
+        state.currentSegment !== MODES[state.mode].segmentLabels[0] ||
+        (state.segments && state.segments.length > 0) ||
+        Object.values(state.minutes || {}).some(seconds => Number(seconds) > 0);
+    }
+
     function setMode(newMode) {
       if (!MODES[newMode] || newMode === state.mode) return;
+      if (hasGameProgress() && !window.confirm('Changing the game format will clear the current clock, player minutes and period snapshots. Continue?')) return;
 
       // A mode change starts a clean game so quarter/half labels and clock
       // length can never be mismatched.
@@ -3107,7 +3116,8 @@ function renderOffensivePlay(){
 
     function loadTeam(teamId) {
       const cfg = TEAM_CONFIGS[teamId];
-      if (!cfg) return;
+      if (!cfg || teamId === state.teamId) return;
+      if (hasGameProgress() && !window.confirm('Changing teams will clear the current game clock, player minutes and period snapshots. Continue?')) return;
 
       state.teamId = teamId;
       state.onCourt = [...cfg.initialOn];
