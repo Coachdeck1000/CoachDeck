@@ -1642,7 +1642,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="minutes-sub" id="quarterStatus" role="status" aria-live="polite">Q1 ready · 10:00</div>
         <div>
           <button class="btn primary" id="startBtn">Start</button>
-          <button class="btn" id="nextSegmentBtn" hidden>Prepare Q2</button>
+          <button class="btn" id="nextSegmentBtn" hidden>Set Up Q2</button>
           <button class="btn" id="resetBtn">Reset</button>
         </div>
 
@@ -1974,10 +1974,10 @@ function renderQuarterStatus() {
   const expired = state.clockSeconds <= 0 && !state.running;
   const hasNext = index >= 0 && index < labels.length - 1;
   status.textContent = expired
-    ? state.currentSegment + ' complete · ' + (hasNext ? 'prepare the next segment' : 'game complete')
+    ? state.currentSegment + ' complete · ' + (hasNext ? 'ready to set up ' + labels[index + 1] : 'game complete')
     : state.currentSegment + ' · ' + (state.running ? 'clock running' : 'clock paused') + ' · ' + formatTime(state.clockSeconds) + ' remaining';
   nextBtn.hidden = !expired || !hasNext;
-  nextBtn.textContent = hasNext ? 'Prepare ' + labels[index + 1] : 'Game complete';
+  nextBtn.textContent = hasNext ? 'Set Up ' + labels[index + 1] : 'Game complete';
 }
 
 function refreshAfterGameControlChange() {
