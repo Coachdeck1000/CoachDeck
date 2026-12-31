@@ -891,7 +891,10 @@
   border: 2px solid rgba(148,163,184,.45);
   overflow: hidden;
   box-shadow: inset 0 0 40px rgba(0,0,0,.55), 0 18px 42px rgba(0,0,0,.4);
-  touch-action: none;
+  /* Let Safari scroll the page vertically when a gesture starts on empty court.
+     Player and ball magnets keep their own touch-action:none drag behaviour. */
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
 }
 
     .court-line {
