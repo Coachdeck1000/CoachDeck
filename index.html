@@ -3661,9 +3661,10 @@ function renderOffensivePlay(){
       e.preventDefault();
       if (!feedbackForm.reportValidity()) return;
       const submit = feedbackForm.querySelector('button[type="submit"]');
-      const data = new FormData(feedbackForm);
-      data.append('_subject', 'New CoachDeck feedback');
-      data.append('_template', 'table');
+      const data = Object.fromEntries(new FormData(feedbackForm).entries());
+      data._subject = 'New CoachDeck feedback';
+      data._template = 'table';
+      data._replyto = data.email || '';
       submit.disabled = true; submit.textContent = 'Sending…'; feedbackStatus.textContent = 'Sending your feedback…';
       try {
         const response = await fetch('https://formsubmit.co/ajax/Coachdeck@proton.me', { method: 'POST', headers: { 'Accept': 'application/json' }, body: data });
