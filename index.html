@@ -1522,6 +1522,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       #courtPage .full-court{max-height:calc(100vh - 210px)}
     }
   
+    .suggestion-apply-btn{margin-top:10px;min-height:36px}
+    .suggestion-apply-btn:disabled{opacity:.45;cursor:not-allowed}
     .cd-site-footer{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin:34px 0 22px;padding:20px 4px;border-top:1px solid rgba(148,163,184,.18)}
     .cd-footer-brand{display:flex;flex-direction:column;gap:4px}.cd-footer-brand strong{letter-spacing:.16em;color:#eaf1ff;font-size:13px}.cd-footer-brand span{font-size:11px;color:#8794ab}
     .cd-footer-actions{display:flex;gap:10px;flex-wrap:wrap}.cd-feedback-btn{border-color:rgba(244,119,33,.55);background:rgba(244,119,33,.12)}
@@ -3486,6 +3488,39 @@ function renderOffensivePlay(){
       return { pairs, tag, targetSeconds };
     }
 
+    function applySuggestedSub(offId, onId) {
+      if (state.subMode) {
+        alert('Please finish or cancel your current Sub Mode selection before applying a suggested substitution.');
+        return false;
+      }
+      const offIdx = state.onCourt.indexOf(offId);
+      const benchIdx = state.bench.indexOf(onId);
+      if (offIdx === -1 || benchIdx === -1) {
+        showSuggestedSub();
+        return false;
+      }
+
+      const elapsed = getElapsedGameSeconds();
+      const offPosition = state.fullCourtPositions[offId] || { ...DEFAULT_COURT_POSITIONS[offIdx] };
+
+      state.lastWentBenchAt[offId] = elapsed;
+      state.lastWentBenchAt[onId] = null;
+      state.onCourt[offIdx] = onId;
+      state.bench[benchIdx] = offId;
+
+      delete state.fullCourtPositions[offId];
+      state.fullCourtPositions[onId] = offPosition;
+
+      renderCourt();
+      renderBench();
+      renderMinutes();
+      renderFullCourt();
+      renderAlerts();
+      saveState();
+      flashElement(document.getElementById('benchWrapper'), 'panel-flash', 350);
+      return true;
+    }
+
     function showSuggestedSub() {
       const suggestionCard = document.getElementById('suggestionCard');
       const suggestPairsEl = document.getElementById('suggestPairs');
@@ -3534,6 +3569,19 @@ function renderOffensivePlay(){
         gap.className = 'suggestion-gap';
         gap.textContent = `Minutes difference: ${pair.gapMinutes.toFixed(1)} mins`;
         pairDiv.appendChild(gap);
+
+        const applyBtn = document.createElement('button');
+        applyBtn.type = 'button';
+        applyBtn.className = 'btn small primary suggestion-apply-btn';
+        applyBtn.textContent = 'Apply this sub';
+        applyBtn.disabled = state.subMode;
+        applyBtn.title = state.subMode ? 'Finish or cancel your current Sub Mode selection first.' : 'Apply this one-for-one substitution now.';
+        applyBtn.addEventListener('click', () => {
+          const result = applySuggestedSub(pair.offId, pair.onId);
+          if (!result) return;
+          showSuggestedSub();
+        });
+        pairDiv.appendChild(applyBtn);
         suggestPairsEl.appendChild(pairDiv);
       });
 
