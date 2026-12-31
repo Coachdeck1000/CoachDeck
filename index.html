@@ -3329,81 +3329,110 @@ function renderOffensivePlay(){
 
     // ---------- SUGGESTED SUBS ----------
     function computeSuggestedSubPairs() {
-      const totalPlayers = state.onCourt.length + state.bench.length;
-      if (!state.onCourt.length || !state.bench.length || totalPlayers === 0) return null;
+      const onCourt = [...state.onCourt];
+      const bench = [...state.bench];
+      const totalPlayers = onCourt.length + bench.length;
+      if (onCourt.length !== 5 || bench.length === 0 || totalPlayers <= 5) {
+        return { pairs: [], reason: 'You need five players on court and at least one player on the bench to suggest a substitution.' };
+      }
 
       const elapsed = getElapsedGameSeconds();
-      if (elapsed < 60) return null;
+      if (elapsed < 60) {
+        return { pairs: [], reason: 'Let the game run for at least one minute before asking for a rotation suggestion.' };
+      }
 
-      const idealPerPlayer = elapsed / totalPlayers;
-      const diffMap = {};
-      const allIds = state.onCourt.concat(state.bench);
+      const labels = MODES[state.mode].segmentLabels;
+      const isLastSegment = state.currentSegment === labels[labels.length - 1];
+      if (isLastSegment && state.clockSeconds <= 0) {
+        return { pairs: [], reason: 'The game is complete. There are no further substitutions to suggest.' };
+      }
 
-      allIds.forEach(id => {
-        diffMap[id] = (state.minutes[id] || 0) - idealPerPlayer;
-      });
+      // Each second, five players earn one second of court time. Use that
+      // to calculate a fair target across the full roster.
+      const targetSeconds = (elapsed * 5) / totalPlayers;
+      const onRanked = onCourt
+        .map(id => ({ id, seconds: Number(state.minutes[id]) || 0 }))
+        .sort((a, b) => b.seconds - a.seconds);
+      const benchRanked = bench
+        .map(id => ({ id, seconds: Number(state.minutes[id]) || 0 }))
+        .sort((a, b) => a.seconds - b.seconds);
 
-      const onSorted = [...state.onCourt].sort((a, b) => diffMap[b] - diffMap[a]);
-      const benchSorted = [...state.bench].sort((a, b) => diffMap[a] - diffMap[b]);
-
-      const maxPairs = Math.min(3, onSorted.length, benchSorted.length);
-      const pairs = [];
-
-      for (let i = 0; i < maxPairs; i++) {
-        const offId = onSorted[i];
-        const onId = benchSorted[i];
-        const offSecs = state.minutes[offId] || 0;
-        const onSecs = state.minutes[onId] || 0;
-        const gapMinutes = (offSecs - onSecs) / 60;
-
-        if (gapMinutes <= 1) continue;
-
-        pairs.push({
-          offId,
-          onId,
-          offSecs,
-          onSecs,
-          gapMinutes
+      // Match the most-played on-court players with the least-played bench
+      // players. Only recommend a swap when it closes a meaningful gap.
+      const candidates = [];
+      onRanked.forEach(off => {
+        benchRanked.forEach(on => {
+          const gapSeconds = off.seconds - on.seconds;
+          if (gapSeconds >= 60) {
+            candidates.push({
+              offId: off.id,
+              onId: on.id,
+              offSecs: off.seconds,
+              onSecs: on.seconds,
+              gapSeconds,
+              gapMinutes: gapSeconds / 60
+            });
+          }
         });
+      });
+      candidates.sort((a, b) => b.gapSeconds - a.gapSeconds);
+
+      const usedOff = new Set();
+      const usedOn = new Set();
+      const pairs = [];
+      for (const candidate of candidates) {
+        if (usedOff.has(candidate.offId) || usedOn.has(candidate.onId)) continue;
+        pairs.push(candidate);
+        usedOff.add(candidate.offId);
+        usedOn.add(candidate.onId);
+        if (pairs.length >= Math.min(3, onCourt.length, bench.length)) break;
       }
 
-      if (!pairs.length) return null;
-
-      let tag;
-      const biggestGap = pairs[0].gapMinutes;
-
-      if (biggestGap > 4) {
-        tag = 'Big minutes spread – this rotation will drag everyone back towards even by full time.';
-      } else if (biggestGap > 2.5) {
-        tag = 'Perfect 3-minute rep window – rotate this group to keep minutes balanced.';
-      } else {
-        tag = 'Small but useful edge – these subs will tidy up minute balance.';
+      if (!pairs.length) {
+        const belowTarget = benchRanked.some(player => player.seconds < targetSeconds - 60);
+        return {
+          pairs: [],
+          reason: belowTarget
+            ? 'Minutes are close enough that there is no clear one-for-one swap yet. Check again after a little more game time.'
+            : 'Player minutes are tracking close to the current rotation target. No change is needed right now.'
+        };
       }
 
-      return { pairs, tag };
+      const largestGap = pairs[0].gapMinutes;
+      const tag = largestGap >= 4
+        ? 'Large minutes gap. These swaps will help bring court time back into balance.'
+        : largestGap >= 2
+          ? 'Useful rotation opportunity. These swaps will move minutes closer to an even share.'
+          : 'Small rotation adjustment. These swaps will help keep minutes balanced.';
+
+      return { pairs, tag, targetSeconds };
     }
 
     function showSuggestedSub() {
       const suggestionCard = document.getElementById('suggestionCard');
       const suggestPairsEl = document.getElementById('suggestPairs');
       const suggestTagEl = document.getElementById('suggestTag');
-
       const suggestion = computeSuggestedSubPairs();
 
-      if (!suggestion) {
-        suggestionCard.classList.add('hidden');
+      suggestPairsEl.innerHTML = '';
+      if (!suggestion.pairs.length) {
+        const message = document.createElement('div');
+        message.className = 'suggestion-pair';
+        message.textContent = suggestion.reason;
+        suggestPairsEl.appendChild(message);
+        suggestTagEl.textContent = '';
+        suggestionCard.classList.remove('hidden');
+        flashElement(suggestionCard, 'panel-flash', 350);
         return;
       }
-
-      suggestPairsEl.innerHTML = '';
 
       suggestion.pairs.forEach((pair, idx) => {
         const off = findPlayer(pair.offId);
         const on = findPlayer(pair.onId);
+        if (!off || !on) return;
 
         const pairDiv = document.createElement('div');
         pairDiv.className = 'suggestion-pair';
-
         const main = document.createElement('div');
         main.className = 'suggestion-pair-main';
 
@@ -3413,28 +3442,24 @@ function renderOffensivePlay(){
           <div class="suggestion-label">Off ${idx + 1}</div>
           <div class="suggestion-player">${off.name} (#${off.number}) · ${formatTime(pair.offSecs)}</div>
         `;
-
         const onBlock = document.createElement('div');
         onBlock.className = 'suggestion-on';
         onBlock.innerHTML = `
           <div class="suggestion-label">On ${idx + 1}</div>
           <div class="suggestion-player">${on.name} (#${on.number}) · ${formatTime(pair.onSecs)}</div>
         `;
-
         main.appendChild(offBlock);
         main.appendChild(onBlock);
         pairDiv.appendChild(main);
 
         const gap = document.createElement('div');
         gap.className = 'suggestion-gap';
-        gap.textContent = `Minutes gap: ${pair.gapMinutes.toFixed(1)} mins`;
-
+        gap.textContent = `Minutes difference: ${pair.gapMinutes.toFixed(1)} mins`;
         pairDiv.appendChild(gap);
         suggestPairsEl.appendChild(pairDiv);
       });
 
       suggestTagEl.textContent = suggestion.tag;
-
       suggestionCard.classList.remove('hidden');
       flashElement(suggestionCard, 'panel-flash', 350);
     }
