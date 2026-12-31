@@ -3594,6 +3594,8 @@ function renderOffensivePlay(){
 
     document.getElementById('teamSelect').addEventListener('change', e => {
       loadTeam(e.target.value);
+      // If the coach cancels the progress-loss confirmation, restore the active team in the selector.
+      renderTeamSelect();
     });
 
     document.getElementById('modeToggle').addEventListener('click', e => {
