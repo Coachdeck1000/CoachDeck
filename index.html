@@ -1182,6 +1182,26 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       padding: 0 5px;
     }
 
+    .full-court-possession-hint {
+      margin-top: 8px;
+      color: #93a4c2;
+      font-size: 12px;
+      text-align: center;
+    }
+    .full-court-legend .legend-card {
+      cursor: pointer;
+      transition: border-color .16s ease, background .16s ease, transform .16s ease;
+    }
+    .full-court-legend .legend-card:hover,
+    .full-court-legend .legend-card:focus-visible {
+      border-color: rgba(74, 126, 255, .8);
+      outline: none;
+    }
+    .full-court-legend .legend-card.has-ball {
+      border-color: #3975ff;
+      background: rgba(36, 88, 232, .18);
+      box-shadow: 0 0 0 1px rgba(57, 117, 255, .2);
+    }
     .full-court-legend {
       margin-top: 10px;
       display: grid;
@@ -1807,7 +1827,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <div id="fullCourtPlayers"></div>
           </div>
 
-          <div class="full-court-legend" id="fullCourtLegend"></div>
+          <div class="full-court-legend" id="fullCourtLegend" aria-label="Tap a player to give them the ball"></div>
+          <div class="full-court-possession-hint">Tap a player below to move the ball to them. Drag the ball to fine-tune its position.</div>
         </div>
       </div>
     </div>
@@ -2944,6 +2965,19 @@ function renderOffensivePlay(){
       segLabel.textContent = `${state.currentSegment} · ${modeCfg.label}`;
     }
 
+    function moveBallToPlayer(playerId) {
+      const pos = state.fullCourtPositions[playerId];
+      if (!pos || !state.onCourt.includes(playerId)) return;
+      state.fullCourtBallPosition = { x: pos.x, y: pos.y };
+      renderFullCourt();
+      saveState();
+      const selected = document.querySelector('.full-court-legend .legend-card[data-player-id="' + playerId + '"]');
+      if (selected) {
+        selected.classList.add('has-ball');
+        selected.setAttribute('aria-pressed', 'true');
+      }
+    }
+
     function renderFullCourt() {
       ensureFullCourtPositions();
 
@@ -2977,10 +3011,22 @@ function renderOffensivePlay(){
 
         const card = document.createElement('div');
         card.className = 'legend-card';
+        card.dataset.playerId = String(id);
+        card.tabIndex = 0;
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', 'Move ball to ' + p.name);
         card.innerHTML = `
           <strong>#${p.number} ${p.name}</strong>
           <span>${p.long || "Position not set"} · ${formatTime(state.minutes[id])} played</span>
         `;
+        const givePlayerBall = () => moveBallToPlayer(id);
+        card.addEventListener('click', givePlayerBall);
+        card.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            givePlayerBall();
+          }
+        });
         legend.appendChild(card);
       });
 
