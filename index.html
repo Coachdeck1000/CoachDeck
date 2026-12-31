@@ -1501,6 +1501,26 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       .panel{padding:12px}
       #courtPage .full-court{max-height:calc(100vh - 210px)}
     }
+  
+    /* CoachDeck quick-start help */
+    .cd-help-btn{border:1px solid rgba(92,139,255,.55);background:rgba(36,88,232,.16);color:#eaf1ff;border-radius:11px;padding:10px 14px;font-weight:800;cursor:pointer;min-height:42px}
+    .cd-help-btn:hover{background:rgba(36,88,232,.3)}
+    .cd-help-overlay{position:fixed;inset:0;z-index:9999;background:rgba(2,8,20,.82);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px}
+    .cd-help-overlay.open{display:flex}
+    .cd-help-card{width:min(900px,100%);max-height:min(90vh,900px);overflow:auto;background:#0b1930;border:1px solid rgba(99,145,255,.35);border-radius:20px;padding:clamp(18px,3vw,30px);box-shadow:0 24px 80px rgba(0,0,0,.5);color:#e8eefb}
+    .cd-help-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:18px}
+    .cd-help-head h2{margin:0;font-size:clamp(22px,4vw,30px);color:#fff}
+    .cd-help-head p{margin:6px 0 0;color:#9fb1d0;font-size:13px}
+    .cd-help-close{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;border-radius:10px;padding:9px 13px;font-weight:800;cursor:pointer}
+    .cd-help-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .cd-help-step{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:15px}
+    .cd-help-step h3{margin:0 0 7px;font-size:15px;color:#fff}
+    .cd-help-step p,.cd-help-step li{font-size:13px;line-height:1.55;color:#c1cce0}
+    .cd-help-step p{margin:0}
+    .cd-help-step ul{padding-left:18px;margin:7px 0 0}
+    .cd-help-tip{margin-top:13px;border-left:3px solid #f47721;background:rgba(244,119,33,.09);padding:12px 14px;border-radius:0 10px 10px 0;color:#dce5f4;font-size:13px;line-height:1.5}
+    @media(max-width:620px){.cd-help-grid{grid-template-columns:1fr}.cd-help-overlay{padding:8px}.cd-help-card{max-height:94vh;border-radius:15px}.cd-help-btn{padding:9px 11px}}
+
   </style>
 </head>
 
@@ -1629,6 +1649,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <span>Live minutes, substitutions & magnetic full-court board</span>
           </div>
         </div>
+
+        <button type="button" class="cd-help-btn" id="coachdeckHelpBtn" aria-haspopup="dialog" aria-controls="coachdeckHelp">? Help</button>
 
         <div class="team-select-wrap">
           <div class="team-select-label">Team</div>
@@ -1853,6 +1875,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="footnote" id="focus-save-status" role="status" aria-live="polite">Saved automatically on this device.</div>
       </div>
     </section>
+
+
+  <div class="cd-help-overlay" id="coachdeckHelp" role="dialog" aria-modal="true" aria-labelledby="coachdeckHelpTitle">
+    <div class="cd-help-card">
+      <div class="cd-help-head">
+        <div><div class="cd-setup-kicker">COACHDECK · QUICK START</div><h2 id="coachdeckHelpTitle">Your game-day guide</h2><p>Everything you need to run the Rotation Tracker and Magnetic Board.</p></div>
+        <button type="button" class="cd-help-close" id="coachdeckHelpClose" aria-label="Close help">✕ Close</button>
+      </div>
+      <div class="cd-help-grid">
+        <section class="cd-help-step"><h3>01 · Set up your team</h3><p>On the welcome screen, enter your team name, add player names and jersey numbers, then choose your game format. Select Rep (4 × 10), Domestic (2 × 18), or set a custom period length. Your starting five are placed on court.</p></section>
+        <section class="cd-help-step"><h3>02 · Start the game clock</h3><p>Choose the correct team and game format, then tap <strong>Start</strong> when play begins. Tap <strong>Pause</strong> for stoppages. Player minutes update while the clock runs and are retained when you move between periods.</p></section>
+        <section class="cd-help-step"><h3>03 · Make substitutions</h3><p>Tap <strong>Sub Mode</strong>, select the player coming off and the player coming on, then confirm the substitution. Use the court and bench lists to see who is playing. The tracker records each player's court time.</p></section>
+        <section class="cd-help-step"><h3>04 · Move to the next period</h3><p>When the clock reaches zero, the completed period is saved. Tap <strong>Set Up Q2</strong> (or the next period shown) to load the next period clock. For domestic games, the button changes to <strong>Set Up H2</strong>. Press Start when the next period begins.</p></section>
+        <section class="cd-help-step"><h3>05 · Use the Magnetic Board</h3><p>Open <strong>Full Court Magnetic Board</strong>. Choose an offensive or defensive formation and apply it. Drag the player magnets and ball to show positioning, spacing, match-ups or a set play. Use the reset controls to restore the board positions.</p></section>
+        <section class="cd-help-step"><h3>06 · Keep your game data safe</h3><p>CoachDeck saves your team setup and game information in the browser on this device. Keep using the same browser to return to it. Clearing browser data or changing devices may remove or leave behind your saved information.</p></section>
+      </div>
+      <div class="cd-help-tip"><strong>Game-day tip:</strong> Set up your roster and starting five before tip-off. Keep the Rotation Tracker open during play, use Sub Mode for changes, and switch to the Magnetic Board when you need to explain a shape or movement.</div>
+    </div>
+  </div>
 
   <script>
     // ---------- CONFIG ----------
@@ -3478,6 +3519,23 @@ function renderOffensivePlay(){
         ball.addEventListener('pointercancel', stopBall);
       });
     }
+
+    // Quick-start help panel
+    const coachdeckHelp = document.getElementById('coachdeckHelp');
+    document.getElementById('coachdeckHelpBtn').addEventListener('click', () => {
+      coachdeckHelp.classList.add('open');
+      document.getElementById('coachdeckHelpClose').focus();
+    });
+    document.getElementById('coachdeckHelpClose').addEventListener('click', () => {
+      coachdeckHelp.classList.remove('open');
+      document.getElementById('coachdeckHelpBtn').focus();
+    });
+    coachdeckHelp.addEventListener('click', e => {
+      if (e.target === coachdeckHelp) coachdeckHelp.classList.remove('open');
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') coachdeckHelp.classList.remove('open');
+    });
 
     // ---------- EVENT LISTENERS ----------
     document.getElementById('startBtn').addEventListener('click', () => {
